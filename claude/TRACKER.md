@@ -16,6 +16,7 @@ Status: `todo` · `doing` · `blocked` · `done`
 | 10 | Bring theme starter into repo root | done | Claude | Dawn 16.2 + GSAP + Lenis, copied from Codex Projects folder (2026-12-17) |
 | 12 | Build home page v1 (qs-* sections) | done — needs review | Claude | Hero switcher, ticker, low & slow story, pick your heat, rub finder, collections trio, kits / gifts / tools / merch grids, Instagram fan, wordmark. Checked with theme-check + local mock (desktop + mobile) |
 | 13 | Review home page v1 in the design preview (`4-design-preview.ps1` or open `preview/index.html`) | todo | Arif | Static preview, no Shopify login. Rebuild with `node claude/preview-tool/render.js` |
+| 20 | Hosted design preview (private Claude artifact) | done | Claude | https://claude.ai/artifact/ScVQYANhvsgDHt546CGhpD — checked in Chrome (arif.techr profile) 2026-12-17; no Shopify login or local server needed |
 | 19 | Shopify CLI login fails with access_denied | blocked | Arif | Needs an account with theme access to the store, or a Theme Access password in `.env` |
 | 14 | Confirm sauce heat levels (Original 1, Gold 2, Grand Reserve 3, Spicy 4 are placeholders) | todo | Arif / client | Edit in theme editor → Pick your heat |
 | 15 | Confirm "low & slow" story copy and rub-finder matches with client | todo | | Copy is draft |
