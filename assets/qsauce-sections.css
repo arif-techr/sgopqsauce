@@ -77,7 +77,7 @@
 .qs-hero__tag .qs-btn { --qs-btn-bg: var(--qs-gold); --qs-btn-fg: var(--qs-smoke); min-height: 4rem; padding: 0 1.8rem; font-size: 1.3rem; }
 .qs-hero__nav { position: absolute; z-index: 2; top: 50%; right: -1rem; transform: translateY(-50%); display: flex; flex-direction: column; gap: .8rem; }
 @media (max-width: 989px) { .qs-hero__nav { top: calc(100% + 5.6rem); left: 0; right: 0; transform: none; flex-direction: row; flex-wrap: wrap; justify-content: center; } .qs-hero__stage { margin-bottom: 16rem; } .qs-hero__inner { padding-block: 4rem 2rem; } }
-.qs-hero__dot { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.4rem; border-radius: 999px; border: 1.5px solid currentColor; background: rgb(var(--color-background)); color: inherit; font-family: var(--font-heading-family); font-weight: 700; text-transform: uppercase; font-size: 1.3rem; letter-spacing: .06em; cursor: pointer; transition: background .3s, color .3s; }
+.qs-hero__dot { display: flex; align-items: center; gap: .8rem; min-height: 4.4rem; padding: .8rem 1.6rem; border-radius: 999px; border: 1.5px solid currentColor; background: rgb(var(--color-background)); color: inherit; font-family: var(--font-heading-family); font-weight: 700; text-transform: uppercase; font-size: 1.3rem; letter-spacing: .06em; cursor: pointer; transition: background .3s, color .3s; }
 .qs-hero__dot i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--dot); flex: none; }
 .qs-hero__dot[aria-selected="true"], .qs-hero__dot:hover { background: rgb(var(--color-foreground)); color: rgb(var(--color-background)); }
 
@@ -161,9 +161,9 @@
 .qs-heat__price { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.8rem; }
 .qs-heat__buy .qs-btn { --qs-btn-bg: var(--qs-gold); --qs-btn-fg: var(--qs-smoke); }
 /* heat scale */
-.qs-scale { margin-top: clamp(6rem, 8vw, 10rem); }
-.qs-scale__ends { display: flex; justify-content: space-between; font-family: var(--font-heading-family); text-transform: uppercase; letter-spacing: .16em; font-size: 1.3rem; opacity: .7; margin-bottom: 1.2rem; }
-.qs-scale__bar { position: relative; height: .6rem; border-radius: 999px; background: linear-gradient(90deg, var(--qs-gold), #F28C28 55%, var(--qs-ember)); margin-inline: 2.4rem; }
+.qs-scale { margin-top: clamp(6rem, 8vw, 10rem); display: flex; flex-direction: column; }
+.qs-scale__ends { display: flex; justify-content: space-between; font-family: var(--font-heading-family); text-transform: uppercase; letter-spacing: .16em; font-size: 1.3rem; opacity: .7; order: 2; margin-top: 4.4rem; }
+.qs-scale__bar { position: relative; height: .6rem; border-radius: 999px; background: linear-gradient(90deg, var(--qs-gold), #F28C28 55%, var(--qs-ember)); margin: 2.4rem 2.4rem 0; }
 .qs-scale__mark { position: absolute; top: 50%; left: var(--pos); margin-left: var(--nudge, 0rem); transform: translate(-50%, -50%); width: 4.8rem; height: 4.8rem; border-radius: 50%; border: 3px solid rgb(var(--color-background)); background: var(--qs-cream); overflow: hidden; padding: 0; cursor: pointer; transition: transform .3s var(--qs-ease), box-shadow .3s; }
 .qs-scale__mark img { width: 100%; height: 100%; object-fit: contain; }
 .qs-scale__mark[aria-pressed="true"], .qs-scale__mark:hover { transform: translate(-50%, -50%) scale(1.35); box-shadow: 0 0 0 3px var(--qs-gold); z-index: 1; }
@@ -211,12 +211,13 @@
 
 /* ---------- collections trio ---------- */
 .qs-trio { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-@media (min-width: 750px) { .qs-trio { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 990px) { .qs-trio { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 989px) { .qs-trio__card { min-height: 46rem; } .qs-trio__img { height: 52%; } }
 .qs-trio__card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 56rem; padding: 3.2rem; border-radius: 3.2rem; overflow: hidden; color: var(--qs-smoke); background: var(--qs-card-bg, var(--qs-gold)); text-decoration: none; isolation: isolate; transition: transform .5s var(--qs-ease); }
 .qs-trio__card:hover { transform: translateY(-8px); }
 /* blend on the wrapper: it is its own stacking layer, so blending the img inside it would do nothing */
-.qs-trio__img { mix-blend-mode: multiply; position: absolute; inset: 3.2rem 3.2rem auto; height: 58%; display: grid; place-items: center; z-index: -1; }
-.qs-trio__img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .7s var(--qs-ease); }
+.qs-trio__img { mix-blend-mode: multiply; position: absolute; inset: 3.2rem 3.2rem auto; height: 58%; z-index: -1; }
+.qs-trio__img img, .qs-trio__img svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--qs-ease); }
 .qs-trio__card:hover .qs-trio__img img { transform: scale(1.06) rotate(-3deg); }
 .qs-trio__big { position: absolute; top: 1.6rem; right: -1rem; font-family: var(--font-heading-family); font-weight: 700; text-transform: uppercase; font-size: 12rem; line-height: .8; opacity: .1; z-index: -2; writing-mode: vertical-rl; }
 .qs-trio__for { font-family: var(--font-heading-family); text-transform: uppercase; letter-spacing: .18em; font-size: 1.3rem; margin: 0 0 .8rem; }
@@ -236,9 +237,9 @@
 @media (max-width: 749px) { .qs-insta__card:nth-child(n+6) { display: none; } }
 
 /* ---------- wordmark ---------- */
-.qs-wordmark { padding-block: clamp(6rem, 8vw, 10rem) 2rem; text-align: center; }
+.qs-wordmark { padding-block: clamp(6rem, 8vw, 10rem) clamp(2rem, 4vw, 5rem); text-align: center; }
 .qs-wordmark__line { font-family: var(--font-heading-family); text-transform: uppercase; letter-spacing: .22em; font-size: clamp(1.2rem, 1.2vw, 1.5rem); opacity: .8; margin: 0 0 2rem; }
-.qs-wordmark__word { display: block; font-family: var(--font-heading-family); font-weight: 700; text-transform: uppercase; font-size: 25.5vw; line-height: .78; letter-spacing: -.04em; white-space: nowrap; margin-inline: -1vw; }
+.qs-wordmark__word { display: block; font-family: var(--font-heading-family); font-weight: 700; text-transform: uppercase; font-size: 25.5vw; line-height: 1; letter-spacing: -.04em; white-space: nowrap; margin-inline: -1vw; }
 .qs-wordmark__word span { display: inline-block; }
 
 /* ---------- reduced motion ---------- */
