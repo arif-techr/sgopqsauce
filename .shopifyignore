@@ -4,3 +4,5 @@ README.md
 LICENSE-dawn.md
 .gitignore
 .gitattributes
+.env
+.env.*

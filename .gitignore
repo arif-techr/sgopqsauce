@@ -11,5 +11,6 @@ desktop.ini
 # Secrets — never commit Shopify tokens or env files
 .env
 .env.*
+!.env.example
 *.pem
 config/settings_data.local.json
