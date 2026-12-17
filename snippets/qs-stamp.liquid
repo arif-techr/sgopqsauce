@@ -1,0 +1,9 @@
+{%- comment -%} Spinning round stamp. Usage: {% render 'qs-stamp', text: 'Small batch · Made by hand ·', core: 'Q' %} {%- endcomment -%}
+{%- assign stamp_id = 'qs-stamp-path-' | append: section.id -%}
+<div class="qs-stamp" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs><path id="{{ stamp_id }}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
+    <text><textPath href="#{{ stamp_id }}" textLength="482" lengthAdjust="spacing">{{ text | escape }} {{ text | escape }}</textPath></text>
+  </svg>
+  <div class="qs-stamp__core">{{ core | default: 'Q' | escape }}</div>
+</div>

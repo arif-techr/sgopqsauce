@@ -1,5 +1,5 @@
 /* Q Sauce brand layer on top of Dawn */
 :root { --qs-cream:#F5F1E8; --qs-smoke:#1A1410; --qs-gold:#FCE477; --qs-ember:#C8102E; }
 h1, h2, .h0, .h1 { text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.95; }
-.qs-outline { -webkit-text-stroke: 2px currentColor; color: transparent; }
+.qs-outline { -webkit-text-stroke: 2px rgb(var(--color-foreground)); color: transparent; }
 .qs-no-motion [data-qs-reveal], .qs-no-motion [data-qs-split] { opacity: 1 !important; transform: none !important; }

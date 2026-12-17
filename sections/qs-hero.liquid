@@ -1,0 +1,122 @@
+{%- comment -%} Q Sauce hero: giant headline + bottle switcher with real products. {%- endcomment -%}
+{%- assign first = section.blocks.first -%}
+<section
+  class="qs-section qs-hero color-{{ section.settings.color_scheme }} gradient"
+  data-qs-hero
+  data-autoplay="{{ section.settings.autoplay }}"
+  aria-label="{{ section.settings.title_1 | escape }} {{ section.settings.title_2 | escape }}"
+>
+  <div class="qs-hero__inner page-width">
+    <div class="qs-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}<p class="qs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="qs-hero__title">
+        <span class="qs-line">{{ section.settings.title_1 | escape }}</span>
+        <span class="qs-line qs-outline">{{ section.settings.title_2 | escape }}</span>
+        {%- if section.settings.title_3 != blank -%}<span class="qs-line">{{ section.settings.title_3 | escape }}</span>{%- endif -%}
+      </h1>
+      {%- if section.settings.text != blank -%}<div class="qs-hero__text">{{ section.settings.text }}</div>{%- endif -%}
+      <div class="qs-hero__ctas">
+        {%- if section.settings.button_label != blank -%}
+          <a class="qs-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a class="qs-btn qs-btn--ghost" href="{{ section.settings.button_link_2 | default: routes.all_products_collection_url }}">{{ section.settings.button_label_2 | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="qs-hero__stage" style="--qs-accent: {{ first.settings.accent | default: '#FCE477' }}">
+      <div class="qs-hero__ring" aria-hidden="true"></div>
+      <div class="qs-hero__disc" aria-hidden="true"></div>
+      <div class="qs-hero__word" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <span class="{% if forloop.first %}is-active{% endif %}">{{ block.settings.word | default: p.title | escape }}</span>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.show_stamp -%}{%- render 'qs-stamp', text: section.settings.stamp_text, core: section.settings.stamp_core -%}{%- endif -%}
+
+      <div class="qs-hero__slides">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <figure
+            class="qs-hero__slide{% if forloop.first %} is-active{% endif %}"
+            data-accent="{{ block.settings.accent }}"
+            aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="qs-hero__float">
+              <div class="qs-hero__bottle">
+                {%- if p.featured_image -%}
+                  {%- assign alt = p.featured_image.alt | default: p.title | escape -%}
+                  {{ p.featured_image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 40vw, 80vw', class: 'qs-blend', alt: alt, loading: 'eager', fetchpriority: 'high' }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+            </div>
+            {%- if p != blank -%}
+              <figcaption class="qs-hero__caption">
+                <div class="qs-hero__tag">
+                  <div><strong>{{ block.settings.label | default: p.title | escape }}</strong> <span>{{ p.price_min | money }}</span></div>
+                  {%- render 'qs-buy', product: p, class: '' -%}
+                </div>
+              </figcaption>
+            {%- endif -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.blocks.size > 1 -%}
+        <div class="qs-hero__nav" role="tablist" aria-label="Choose a sauce">
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            <button type="button" role="tab" class="qs-hero__dot" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" style="--dot: {{ block.settings.accent }}">
+              <i></i>{{ block.settings.word | default: p.title | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Hero bottle switcher",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above headline", "default": "Craft BBQ sauces & rubs" },
+    { "type": "text", "id": "title_1", "label": "Headline line 1", "default": "Low &" },
+    { "type": "text", "id": "title_2", "label": "Headline line 2 (outlined)", "default": "Slow" },
+    { "type": "text", "id": "title_3", "label": "Headline line 3", "default": "Done right" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Made by hand in small batches, with flavors that reflect BBQ from Mississippi to Tennessee and the Carolinas.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop sauces" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label_2", "label": "Second button label", "default": "Find your rub" },
+    { "type": "url", "id": "button_link_2", "label": "Second button link" },
+    { "type": "checkbox", "id": "show_stamp", "label": "Show spinning stamp", "default": true },
+    { "type": "text", "id": "stamp_text", "label": "Stamp text", "default": "Small batch · Made by hand ·" },
+    { "type": "text", "id": "stamp_core", "label": "Stamp centre", "default": "Q" },
+    { "type": "range", "id": "autoplay", "label": "Auto-switch every (seconds, 0 = off)", "min": 0, "max": 12, "step": 1, "default": 6 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "bottle",
+      "name": "Bottle",
+      "limit": 6,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "word", "label": "Big background word", "info": "Defaults to the product title" },
+        { "type": "text", "id": "label", "label": "Name in the price tag" },
+        { "type": "color", "id": "accent", "label": "Accent colour", "default": "#FCE477" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "QS · Hero bottle switcher", "blocks": [ { "type": "bottle" }, { "type": "bottle" } ] }
+  ]
+}
+{% endschema %}

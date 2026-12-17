@@ -1,0 +1,119 @@
+{%- comment -%}
+  "Pick your heat": tabs switch between sauces; a heat scale places every sauce by heat level.
+  Heat level, flavour notes and pairings are set per block in the theme editor.
+  Flavour notes fall back to the product description when left empty.
+{%- endcomment -%}
+{%- assign heat_words = section.settings.heat_words | split: ',' -%}
+<section class="qs-section qs-heat qs-pad color-{{ section.settings.color_scheme }} gradient" data-qs-heat>
+  <div class="page-width">
+    <div class="qs-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="qs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="qs-h2" data-qs-reveal>{{ section.settings.heading | escape }} <span class="qs-hl">{{ section.settings.heading_hl | escape }}</span></h2>
+      </div>
+      {%- if section.settings.text != blank -%}<div class="qs-lead">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="qs-heat__tabs" role="tablist" aria-label="Sauces">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        <button type="button" role="tab" id="qs-heat-tab-{{ block.id }}" aria-controls="qs-heat-panel-{{ block.id }}" class="qs-heat__tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+          <small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ block.settings.name | default: p.title | escape }}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="qs-heat__panels">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- assign heat = block.settings.heat -%}
+        {%- assign word_index = heat | minus: 1 -%}
+        <div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-{{ block.id }}" aria-labelledby="qs-heat-tab-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+          <div class="qs-heat__media">
+            <span class="qs-disc" aria-hidden="true"></span>
+            {%- if p.featured_image -%}
+              {%- assign alt = p.featured_image.alt | default: p.title | escape -%}
+              {{ p.featured_image | image_url: width: 900 | image_tag: widths: '450, 700, 900', sizes: '(min-width: 750px) 40vw, 90vw', class: 'qs-blend', alt: alt, loading: 'lazy' }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <div class="qs-heat__info">
+            <h3 class="qs-heat__name">{{ block.settings.name | default: p.title | escape }}</h3>
+            <div class="qs-heat__meter">
+              <div class="qs-heat__flames" role="img" aria-label="Heat {{ heat }} out of 5">
+                {%- for i in (1..5) -%}<span class="{% if i <= heat %}on{% endif %}"></span>{%- endfor -%}
+              </div>
+              <span class="qs-heat__label">{{ heat_words[word_index] | strip | default: heat }}</span>
+            </div>
+            <div class="qs-heat__notes">
+              {%- if block.settings.notes != blank -%}{{ block.settings.notes }}{%- else -%}<p>{{ p.description | strip_html | truncatewords: 34 }}</p>{%- endif -%}
+            </div>
+            {%- if block.settings.pairs != blank -%}
+              <ul class="qs-heat__pairs" aria-label="Good on">
+                {%- assign pairs = block.settings.pairs | split: ',' -%}
+                {%- for pair in pairs -%}<li>{{ pair | strip | escape }}</li>{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if p != blank -%}
+              <div class="qs-heat__buy">
+                <span class="qs-heat__price">{{ p.price_min | money }}</span>
+                {%- render 'qs-buy', product: p, class: '' -%}
+                <a class="qs-link" href="{{ p.url }}">Details</a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_scale -%}
+      <div class="qs-scale" aria-label="Heat scale">
+        <div class="qs-scale__ends"><span>{{ section.settings.scale_low | escape }}</span><span>{{ section.settings.scale_high | escape }}</span></div>
+        <div class="qs-scale__bar">
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            {%- assign pos = block.settings.heat | minus: 1 | times: 25 -%}
+            <button type="button" class="qs-scale__mark" data-index="{{ forloop.index0 }}" style="--pos: {{ pos }}%" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ block.settings.name | default: p.title | escape }}, heat {{ block.settings.heat }} of 5">
+              {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Pick your heat",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "The sauces" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick your" },
+    { "type": "text", "id": "heading_hl", "label": "Heading highlight", "default": "heat." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>From sweet and smoky to a slow-building kick. Tap a sauce to see where it sits.</p>" },
+    { "type": "text", "id": "heat_words", "label": "Heat names (1 to 5, comma separated)", "default": "Mild, Medium, Warm, Hot, Fire" },
+    { "type": "checkbox", "id": "show_scale", "label": "Show heat scale", "default": true },
+    { "type": "text", "id": "scale_low", "label": "Scale low label", "default": "Sweet & smoky" },
+    { "type": "text", "id": "scale_high", "label": "Scale high label", "default": "Bring the heat" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-4" }
+  ],
+  "blocks": [
+    {
+      "type": "sauce",
+      "name": "Sauce",
+      "limit": 8,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Short name", "info": "Defaults to the product title" },
+        { "type": "range", "id": "heat", "label": "Heat level", "min": 1, "max": 5, "step": 1, "default": 2 },
+        { "type": "richtext", "id": "notes", "label": "Flavour notes", "info": "Leave empty to use the product description" },
+        { "type": "text", "id": "pairs", "label": "Good on (comma separated)", "default": "Ribs, Pulled pork, Chicken" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "QS · Pick your heat", "blocks": [ { "type": "sauce" }, { "type": "sauce" } ] } ]
+}
+{% endschema %}

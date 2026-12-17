@@ -1,0 +1,28 @@
+{%- comment -%}
+  Q Sauce product card. Usage: {% render 'qs-product-card', product: product, show_add: true %}
+{%- endcomment -%}
+{%- assign img_alt = product.featured_image.alt | default: product.title | escape -%}
+<article class="qs-card" data-qs-reveal>
+  {%- if product.available == false -%}
+    <span class="qs-card__badge">Sold out</span>
+  {%- elsif product.compare_at_price > product.price -%}
+    <span class="qs-card__badge">Sale</span>
+  {%- endif -%}
+  <a href="{{ product.url }}" class="qs-card__media" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 72vw', class: 'qs-card__img', alt: img_alt }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'qs-card__img' }}
+    {%- endif -%}
+  </a>
+  <div class="qs-card__body">
+    <h3 class="qs-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <p class="qs-card__price">
+      {%- if product.price_varies -%}From {% endif -%}
+      {{- product.price_min | money -}}
+    </p>
+    {%- if show_add -%}
+      <div class="qs-card__actions">{%- render 'qs-buy', product: product, class: 'qs-btn--small' -%}</div>
+    {%- endif -%}
+  </div>
+</article>

@@ -1,75 +1,193 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "qs-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
+        "original": { "type": "bottle", "settings": { "product": "q-sauce-original", "word": "Original", "label": "Original", "accent": "#C8102E" } },
+        "spicy": { "type": "bottle", "settings": { "product": "q-sauce-spicy", "word": "Spicy", "label": "Spicy", "accent": "#F28C28" } },
+        "gold": { "type": "bottle", "settings": { "product": "q-sauce-gold", "word": "Gold", "label": "Gold", "accent": "#E8B923" } },
+        "reserve": { "type": "bottle", "settings": { "product": "q-sauce-grand-reserve", "word": "Reserve", "label": "Grand Reserve", "accent": "#5B2A1A" } }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["original", "spicy", "gold", "reserve"],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "eyebrow": "Craft BBQ sauces & rubs",
+        "title_1": "Low &",
+        "title_2": "Slow",
+        "title_3": "Done right",
+        "text": "<p>Made by hand in small batches, with flavors that reflect BBQ from Mississippi to Tennessee and the Carolinas.</p>",
+        "button_label": "Shop sauces",
+        "button_link": "shopify://collections/sauces",
+        "button_label_2": "Find your rub",
+        "button_link_2": "shopify://collections/rubs",
+        "show_stamp": true,
+        "stamp_text": "Small batch · Made by hand ·",
+        "stamp_core": "Q",
+        "autoplay": 6,
+        "color_scheme": "scheme-1"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "ticker": {
+      "type": "qs-marquee",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "text": "Small batch" } },
+        "t2": { "type": "item", "settings": { "text": "Made by hand" } },
+        "t3": { "type": "item", "settings": { "text": "Mississippi" } },
+        "t4": { "type": "item", "settings": { "text": "Tennessee" } },
+        "t5": { "type": "item", "settings": { "text": "The Carolinas" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
+      "settings": { "speed": 35, "color_scheme": "scheme-5" }
+    },
+    "story": {
+      "type": "qs-story",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Season it right", "text": "<p>A good rub goes on early, so the flavor works its way in before the meat ever sees smoke.</p>", "hours": 1, "temp": 225 } },
+        "s2": { "type": "step", "settings": { "title": "Hold it at 225°", "text": "<p>Low heat, steady smoke. This is where the bark forms and patience starts to pay off.</p>", "hours": 6, "temp": 225 } },
+        "s3": { "type": "step", "settings": { "title": "Push through the stall", "text": "<p>Halfway through, the temperature stalls. Pitmasters wrap it, keep the fire honest and wait it out.</p>", "hours": 10, "temp": 250 } },
+        "s4": { "type": "step", "settings": { "title": "Sauce it, rest it", "text": "<p>Glaze with Q Sauce in the last stretch, then let it rest before you slice. That's the good part.</p>", "hours": 14, "temp": 200 } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
+        "eyebrow": "The Q Sauce way",
+        "heading": "Good BBQ takes",
+        "heading_hl": "time.",
+        "text": "<p>Every batch is made by hand, the same way you'd tend a smoker: low heat, plenty of patience and no shortcuts.</p>",
+        "unit_label": "hours",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "heat": {
+      "type": "qs-heat",
+      "blocks": {
+        "h1": { "type": "sauce", "settings": { "product": "q-sauce-original", "name": "Original", "heat": 1, "pairs": "Ribs, Pulled pork, Chicken" } },
+        "h2": { "type": "sauce", "settings": { "product": "q-sauce-gold", "name": "Gold", "heat": 2, "pairs": "Pulled pork, Chicken, Sausage" } },
+        "h3": { "type": "sauce", "settings": { "product": "q-sauce-grand-reserve", "name": "Grand Reserve", "heat": 3, "pairs": "Brisket, Ribs, Burgers" } },
+        "h4": { "type": "sauce", "settings": { "product": "q-sauce-spicy", "name": "Spicy", "heat": 4, "pairs": "Wings, Ribs, Burgers" } }
+      },
+      "block_order": ["h1", "h2", "h3", "h4"],
+      "settings": {
+        "eyebrow": "The sauces",
+        "heading": "Pick your",
+        "heading_hl": "heat.",
+        "text": "<p>From sweet and smoky to a slow-building kick. Tap a sauce to see where it sits.</p>",
+        "heat_words": "Mild, Medium, Warm, Hot, Fire",
+        "show_scale": true,
+        "scale_low": "Sweet & smoky",
+        "scale_high": "Bring the heat",
+        "color_scheme": "scheme-4"
+      }
+    },
+    "finder": {
+      "type": "qs-rub-finder",
+      "blocks": {
+        "brisket": { "type": "match", "settings": { "protein": "Brisket", "product": "the-longhorn-brisket-rub" } },
+        "steak": { "type": "match", "settings": { "protein": "Steak", "product": "moo-cow-steak-rub" } },
+        "poultry": { "type": "match", "settings": { "protein": "Chicken & turkey", "product": "the-clucker-poultry-rub" } },
+        "ribs": { "type": "match", "settings": { "protein": "Ribs & seafood", "product": "honey-pecan-bbq-rub" } },
+        "pork": { "type": "match", "settings": { "protein": "Pork & bark", "product": "ole-smokey-bbq-rub" } },
+        "all": { "type": "match", "settings": { "protein": "A bit of everything", "product": "ole-faithful-all-purpose-bbq-rub" } }
+      },
+      "block_order": ["brisket", "steak", "poultry", "ribs", "pork", "all"],
+      "settings": {
+        "eyebrow": "The rubs",
+        "heading": "What are you",
+        "heading_hl": "smoking?",
+        "text": "<p>Every rub is built for a job. Pick what's going on the grill and we'll match you up.</p>",
+        "foot_text": "Can't decide? Try them all:",
+        "foot_product": "ultimate-rub-kit",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "trio": {
+      "type": "qs-trio",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "product": "moo-cow-brisket-collection", "for": "For brisket", "name": "Moo Cow Brisket", "big_word": "Beef", "bg": "#FCE477" } },
+        "c2": { "type": "card", "settings": { "product": "whole-hog-collection", "for": "For pork", "name": "Whole Hog", "big_word": "Pork", "bg": "#F4A261" } },
+        "c3": { "type": "card", "settings": { "product": "yardbird-collection", "for": "For poultry", "name": "Yardbird", "big_word": "Bird", "bg": "#E9D8B4" } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "eyebrow": "Curated collections",
+        "heading": "Cook the",
+        "heading_hl": "whole thing.",
+        "link_label": "All collections",
+        "link": "shopify://collections/collections",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "kits": {
+      "type": "qs-product-grid",
+      "settings": {
+        "eyebrow": "Kits",
+        "heading": "Ready to",
+        "heading_hl": "fire up.",
+        "collection": "kits",
+        "limit": 4,
+        "columns": 4,
+        "show_add": true,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "swipe_mobile": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "gifts": {
+      "type": "qs-product-grid",
+      "settings": {
+        "eyebrow": "Gift cards & boxes",
+        "heading": "Give the",
+        "heading_hl": "good stuff.",
+        "collection": "gift-boxes",
+        "limit": 4,
+        "columns": 4,
+        "show_add": true,
+        "show_view_all": true,
+        "swipe_mobile": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "tools": {
+      "type": "qs-product-grid",
+      "settings": {
+        "eyebrow": "Smoking & grilling tools",
+        "heading": "Tools of",
+        "heading_hl": "the pit.",
+        "collection": "smoking-grilling-tools",
+        "limit": 4,
+        "columns": 4,
+        "show_add": true,
+        "show_view_all": true,
+        "swipe_mobile": true,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "merch": {
+      "type": "qs-product-grid",
+      "settings": {
+        "eyebrow": "Merch",
+        "heading": "Wear the",
+        "heading_hl": "sauce.",
+        "collection": "merch",
+        "limit": 4,
+        "columns": 4,
+        "show_add": true,
+        "show_view_all": true,
+        "swipe_mobile": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "instagram": {
+      "type": "qs-instagram",
+      "settings": {
+        "eyebrow": "From the pit",
+        "heading": "Smoke",
+        "heading_hl": "show.",
+        "profile_url": "https://www.instagram.com/theqsauce",
+        "button_label": "@theqsauce",
+        "fallback_collection": "sauces",
+        "count": 5,
+        "color_scheme": "scheme-5"
       }
     }
   },
-  "order": [
-    "image_banner",
-    "featured_collection"
-  ]
+  "order": ["hero", "ticker", "story", "heat", "finder", "trio", "kits", "gifts", "tools", "merch", "instagram"]
 }

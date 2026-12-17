@@ -1,0 +1,19 @@
+{%- comment -%}
+  Add-to-cart button for a product.
+  - Single-variant products: posts straight to the cart.
+  - Products with options (sizes, packs): links to the product page to choose.
+  Usage: {% render 'qs-buy', product: product, class: 'qs-btn--small' %}
+{%- endcomment -%}
+{%- if product.available -%}
+  {%- if product.has_only_default_variant -%}
+    {%- form 'product', product -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn {{ class }}" aria-label="Add {{ product.title | escape }} to cart">Add to cart</button>
+    {%- endform -%}
+  {%- else -%}
+    <a href="{{ product.url }}" class="qs-btn {{ class }}">Choose options</a>
+  {%- endif -%}
+{%- else -%}
+  <button type="button" class="qs-btn {{ class }}" disabled>Sold out</button>
+{%- endif -%}

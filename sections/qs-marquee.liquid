@@ -1,0 +1,28 @@
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <span class="qs-marquee__item" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+    <svg class="qs-marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="qs-section qs-marquee color-{{ section.settings.color_scheme }} gradient" style="--qs-speed: {{ section.settings.speed }}s" aria-label="{{ section.blocks.first.settings.text | escape }}">
+  <div class="qs-marquee__track">
+    <div class="qs-marquee__group">{{ items }}{{ items }}</div>
+    <div class="qs-marquee__group" aria-hidden="true">{{ items }}{{ items }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Scrolling ticker",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Loop time (seconds)", "min": 10, "max": 80, "step": 5, "default": 35 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-5" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Phrase", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Small batch" } ] }
+  ],
+  "presets": [ { "name": "QS · Scrolling ticker", "blocks": [ { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

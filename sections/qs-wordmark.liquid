@@ -1,0 +1,21 @@
+{%- assign letters = section.settings.word | split: '' -%}
+<section class="qs-section qs-wordmark color-{{ section.settings.color_scheme }} gradient" data-qs-wordmark>
+  {%- if section.settings.line != blank -%}<p class="qs-wordmark__line">{{ section.settings.line | escape }}</p>{%- endif -%}
+  <span class="qs-wordmark__word" aria-label="{{ section.settings.word | escape }}">
+    {%- for l in letters -%}<span aria-hidden="true">{% if l == ' ' %}&nbsp;{% else %}{{ l | escape }}{% endif %}</span>{%- endfor -%}
+  </span>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Giant wordmark",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [
+    { "type": "text", "id": "word", "label": "Word", "default": "Q Sauce" },
+    { "type": "text", "id": "line", "label": "Line above", "default": "Made by hand in small batches · Johnson City, TN" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-3" }
+  ],
+  "presets": [ { "name": "QS · Giant wordmark" } ]
+}
+{% endschema %}
