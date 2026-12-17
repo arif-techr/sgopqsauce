@@ -6,3 +6,4 @@ LICENSE-dawn.md
 .gitattributes
 .env
 .env.*
+preview/**
