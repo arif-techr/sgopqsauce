@@ -1,6 +1,6 @@
 # Q Sauce (shopqsauce.com) — Web Redesign Hub
 
-Claude's working folder for the shopqsauce.com redesign: findings, decisions and the task tracker. Website design files (theme code, images) live in the repo root.
+Claude's working folder for the shopqsauce.com redesign: findings, decisions and the task tracker. Website design files (theme code) live in the repo root.
 
 ## Layout
 | Path | What lives there |
@@ -9,7 +9,7 @@ Claude's working folder for the shopqsauce.com redesign: findings, decisions and
 | `findings/` | Audit and research findings, one file per topic, dated |
 | `docs/` | Reference docs (store profile, specs) |
 | `docs/decisions/` | Decision records — what was decided, why, and when |
-| `../Q Sauce Staging Assets/` | Product and brand images for staging concepts (see its `Read me.txt` and `Asset inventory.csv`) |
+| `Q Sauce Staging Assets/` | Product and brand images for staging concepts (see its `Read me.txt` and `Asset inventory.csv`) |
 
 ## Conventions
 - New finding → `claude/findings/YYYY-MM-DD-topic.md`, then add a line to `claude/findings/README.md`.
