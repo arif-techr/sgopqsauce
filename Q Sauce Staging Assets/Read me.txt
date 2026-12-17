@@ -1,0 +1,9 @@
+Q Sauce staging assets
+
+Start in 00-brand for the full-color storefront logo and banner. In 01-sauces, use Original, Spicy, Gold, and Grand Reserve for the flavor selector and the Sauce Sampler for the bundle feature.
+
+The remaining folders cover rubs, curated collections, kits, gift cards, gift boxes, grilling tools, and merch. The inventory maps each file to the original product page and image URL.
+
+Files are storefront image copies, requested from Shopify at up to 1200, 1400, or 1800 pixels wide. Source resolution and backgrounds vary. Product prices in the inventory were captured from the public homepage and may change.
+
+For the staging concepts, use each product page in the inventory as its shopping link. Request vector logos, label artwork, and any approved food or pitmaster photos separately.

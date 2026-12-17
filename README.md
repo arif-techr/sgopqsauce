@@ -1,0 +1,22 @@
+# Q Sauce (shopqsauce.com) — Web Redesign Hub
+
+Single source of truth for the shopqsauce.com redesign: findings, decisions, tasks and staging assets.
+
+## Layout
+| Path | What lives there |
+|---|---|
+| `TRACKER.md` | Task tracker — status of every piece of work |
+| `findings/` | Audit and research findings, one file per topic, dated |
+| `docs/` | Reference docs (store profile, specs) |
+| `docs/decisions/` | Decision records — what was decided, why, and when |
+| `Q Sauce Staging Assets/` | Product and brand images for staging concepts (see its `Read me.txt` and `Asset inventory.csv`) |
+
+## Conventions
+- New finding → `findings/YYYY-MM-DD-topic.md`, then add a line to `findings/README.md`.
+- New decision → `docs/decisions/YYYY-MM-DD-topic.md`.
+- Update `TRACKER.md` whenever a task starts, finishes or gets blocked.
+- Commit after each meaningful change: `git add -A && git commit -m "findings: ..."`.
+
+## Related
+- Theme code: `C:\Users\Ariful Islam\Desktop\Codex Projects\qsauce-shopify-theme` (Dawn 16.2 + GSAP + Lenis)
+- Platform report: https://claude.ai/artifact/LJ6JQwzQC2hVgSfwc3M9U8
