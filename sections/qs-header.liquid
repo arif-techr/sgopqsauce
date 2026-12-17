@@ -1,0 +1,69 @@
+{%- comment -%} Q Sauce header: logo, quick links, cart, and a full-screen overlay menu. {%- endcomment -%}
+{%- assign menu = section.settings.menu -%}
+{%- assign coll = section.settings.collection -%}
+<header class="qs-header" data-qs-header>
+  <a class="qs-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {%- if section.settings.logo -%}
+      {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager', widths: '200, 400', sizes: '150px' }}
+    {%- else -%}
+      <span>{{ shop.name | escape }}</span>
+    {%- endif -%}
+  </a>
+  <nav class="qs-header__quick" aria-label="Main">
+    {%- for link in menu.links limit: 5 -%}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
+  <div class="qs-header__actions">
+    <a class="qs-header__cart" href="{{ routes.cart_url }}">Cart <span class="qs-header__count">{{ cart.item_count }}</span></a>
+    <button type="button" class="qs-header__toggle" aria-expanded="false" aria-controls="qs-menu-{{ section.id }}">
+      <span class="qs-header__toggle-label" data-open="Menu" data-close="Close">Menu</span><i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<div class="qs-menu" id="qs-menu-{{ section.id }}" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="qs-menu__inner">
+    <ul class="qs-menu__links">
+      {%- for link in menu.links -%}
+        <li style="--i: {{ forloop.index0 }}">
+          <a href="{{ link.url }}"><small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ link.title | escape }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="qs-menu__side">
+      {%- if coll != blank -%}
+        <p class="qs-eyebrow">{{ section.settings.side_title | escape }}</p>
+        <ul class="qs-menu__products">
+          {%- for product in coll.products limit: 4 -%}
+            <li style="--i: {{ forloop.index }}">
+              <a href="{{ product.url }}">
+                {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+                <span>{{ product.title | escape }}</span>
+                <em>{{ product.price_min | money }}</em>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.foot_text != blank -%}<p class="qs-menu__foot">{{ section.settings.foot_text | escape }}</p>{%- endif -%}
+      {%- if section.settings.instagram != blank -%}<a class="qs-link" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "QS · Header + menu",
+  "tag": "div",
+  "class": "qs-header-wrap section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "collection", "id": "collection", "label": "Products shown in the menu" },
+    { "type": "text", "id": "side_title", "label": "Products title", "default": "The sauces" },
+    { "type": "text", "id": "foot_text", "label": "Small line", "default": "Made by hand in small batches · Johnson City, TN" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" }
+  ]
+}
+{% endschema %}

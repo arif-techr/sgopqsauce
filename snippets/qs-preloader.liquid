@@ -1,0 +1,15 @@
+{%- comment -%}
+  Loading screen on the home page: logo on a red panel that wipes away.
+  Pure CSS timing, so it always clears even if scripts fail. Skipped in the theme editor.
+{%- endcomment -%}
+{%- unless request.design_mode -%}
+  <div class="qs-preloader" aria-hidden="true">
+    <div class="qs-preloader__mark">
+      <span class="qs-preloader__q">Q</span>
+      <span class="qs-preloader__text">{{ text | default: 'Low & slow' | escape }}</span>
+    </div>
+  </div>
+  <script>
+    try { if (sessionStorage.getItem('qsSeen')) document.querySelector('.qs-preloader').remove(); else sessionStorage.setItem('qsSeen', '1'); } catch (e) {}
+  </script>
+{%- endunless -%}

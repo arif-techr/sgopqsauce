@@ -18,92 +18,128 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
 </style>
 <link rel="stylesheet" href="../assets/lenis.css"><link rel="stylesheet" href="../assets/qsauce-brand.css"><link rel="stylesheet" href="../assets/qsauce-sections.css">
 </head><body>
-<div class="mock-bar">Craft BBQ sauces &amp; rubs · made by hand in small batches</div>
-<header class="mock-header"><img src="../claude/Q Sauce Staging Assets/00-brand/q-sauce-logo-full-color.png" alt="Q Sauce"><nav><span>Sauces</span><span>Rubs</span><span>Merch</span><span>Gift Boxes</span></nav><span>Cart (0)</span></header>
+<div class="qs-preloader" aria-hidden="true">
+    <div class="qs-preloader__mark">
+      <span class="qs-preloader__q">Q</span>
+      <span class="qs-preloader__text">Low &amp; slow</span>
+    </div>
+  </div>
+  <script>
+    try { if (sessionStorage.getItem('qsSeen')) document.querySelector('.qs-preloader').remove(); else sessionStorage.setItem('qsSeen', '1'); } catch (e) {}
+  </script><div id="shopify-section-header" class="qs-header-wrap section-header"><header class="qs-header" data-qs-header>
+  <a class="qs-header__logo" href="#" aria-label="Q Sauce"><img src="../claude/Q Sauce Staging Assets/00-brand/q-sauce-logo-full-color.png" alt="Q Sauce" loading="eager"></a>
+  <nav class="qs-header__quick" aria-label="Main"><a href="https://shopqsauce.com/collections/sauces">Sauces</a><a href="https://shopqsauce.com/collections/rubs">Rubs</a><a href="https://shopqsauce.com/collections/merch">Merch</a><a href="https://shopqsauce.com/collections/gift-boxes">Gift Boxes</a></nav>
+  <div class="qs-header__actions">
+    <a class="qs-header__cart" href="https://shopqsauce.com/cart">Cart <span class="qs-header__count">0</span></a>
+    <button type="button" class="qs-header__toggle" aria-expanded="false" aria-controls="qs-menu-header">
+      <span class="qs-header__toggle-label" data-open="Menu" data-close="Close">Menu</span><i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<div class="qs-menu" id="qs-menu-header" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="qs-menu__inner">
+    <ul class="qs-menu__links"><li style="--i: 0">
+          <a href="https://shopqsauce.com/collections/sauces"><small>01</small>Sauces</a>
+        </li><li style="--i: 1">
+          <a href="https://shopqsauce.com/collections/rubs"><small>02</small>Rubs</a>
+        </li><li style="--i: 2">
+          <a href="https://shopqsauce.com/collections/merch"><small>03</small>Merch</a>
+        </li><li style="--i: 3">
+          <a href="https://shopqsauce.com/collections/gift-boxes"><small>04</small>Gift Boxes</a>
+        </li></ul>
+    <div class="qs-menu__side"><p class="qs-eyebrow">The sauces</p>
+        <ul class="qs-menu__products"><li style="--i: 1">
+              <a href="https://shopqsauce.com/products/q-sauce-original"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="" loading="lazy"><span>Q Sauce - Original</span>
+                <em>$10.99</em>
+              </a>
+            </li><li style="--i: 2">
+              <a href="https://shopqsauce.com/products/q-sauce-spicy"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" alt="" loading="lazy"><span>Q Sauce - Spicy</span>
+                <em>$10.99</em>
+              </a>
+            </li><li style="--i: 3">
+              <a href="https://shopqsauce.com/products/q-sauce-gold"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="" loading="lazy"><span>Q Sauce Gold</span>
+                <em>$11.99</em>
+              </a>
+            </li><li style="--i: 4">
+              <a href="https://shopqsauce.com/products/q-sauce-grand-reserve"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" alt="" loading="lazy"><span>Q Sauce Grand Reserve</span>
+                <em>$12.99</em>
+              </a>
+            </li></ul><p class="qs-menu__foot">Made by hand in small batches · Johnson City, TN</p><a class="qs-link" href="https://www.instagram.com/theqsauce" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+</div>
+
+
+</div>
 <main><div id="shopify-section-hero" class="qs-wrap"><section
-  class="qs-section qs-hero color-scheme-1 gradient"
+  class="qs-section qs-hero color-scheme-4 gradient"
   data-qs-hero
   data-autoplay="6"
-  aria-label="Low &amp; Slow"
->
-  <div class="qs-hero__inner page-width">
-    <div class="qs-hero__copy"><p class="qs-eyebrow">Craft BBQ sauces &amp; rubs</p><h1 class="qs-hero__title">
-        <span class="qs-line">Low &amp;</span>
-        <span class="qs-line qs-outline">Slow</span><span class="qs-line">Done right</span></h1><div class="qs-hero__text"><p>Made by hand in small batches, with flavors that reflect BBQ from Mississippi to Tennessee and the Carolinas.</p></div><div class="qs-hero__ctas"><a class="qs-btn" href="https://shopqsauce.com/collections/sauces">Shop sauces</a><a class="qs-btn qs-btn--ghost" href="https://shopqsauce.com/collections/rubs">Find your rub</a></div>
-    </div>
+  style="--qs-accent: #C8102E"
+><span class="qs-hero__glow" aria-hidden="true"></span><div class="qs-hero__decor" aria-hidden="true">
+      <span class="qs-floaty" style="--x: 8%; --y: 18%; --s: 7rem; --r: -18deg" data-qs-parallax="0.5"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M38 14c3-6 9-8 14-6-4 1-7 4-8 8" fill="none" stroke="#5E8C3A" stroke-width="4" stroke-linecap="round"/><path d="M40 15c8 3 12 11 9 20-4 13-17 23-37 23 12-6 15-14 16-24 1-11 5-21 12-19z" fill="#C8102E"/><path d="M41 22c4 2 5 7 4 11" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="qs-floaty" style="--x: 86%; --y: 14%; --s: 5.6rem; --r: 14deg; --d: -2s" data-qs-parallax="0.8"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M33 2c4 12 18 18 18 36a19 19 0 0 1-38 0c0-8 4-13 8-17 1 6 4 9 7 9 0-10 1-19 5-28z" fill="#F28C28"/><path d="M33 30c3 6 8 9 8 16a9 9 0 0 1-18 0c0-4 2-7 4-9 1 3 2 4 4 4 0-4 0-7 2-11z" fill="#FCE477"/></svg></span>
+      <span class="qs-floaty" style="--x: 37%; --y: 60%; --s: 3.6rem; --r: 0deg; --d: -4s" data-qs-parallax="0.3"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 2l7 23 23 7-23 7-7 23-7-23L2 32l23-7z" fill="#FCE477"/></svg></span>
+      <span class="qs-floaty" style="--x: 70%; --y: 66%; --s: 6rem; --r: 30deg; --d: -1s" data-qs-parallax="0.6"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M38 14c3-6 9-8 14-6-4 1-7 4-8 8" fill="none" stroke="#5E8C3A" stroke-width="4" stroke-linecap="round"/><path d="M40 15c8 3 12 11 9 20-4 13-17 23-37 23 12-6 15-14 16-24 1-11 5-21 12-19z" fill="#C8102E"/><path d="M41 22c4 2 5 7 4 11" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="qs-floaty" style="--x: 92%; --y: 52%; --s: 3rem; --r: 0deg; --d: -3s" data-qs-parallax="0.4"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 2l7 23 23 7-23 7-7 23-7-23L2 32l23-7z" fill="#FCE477"/></svg></span>
+      <span class="qs-floaty" style="--x: 3%; --y: 38%; --s: 5rem; --r: -30deg; --d: -5s" data-qs-parallax="0.7"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 56C6 30 22 10 56 8c2 30-14 48-40 48" fill="#5E8C3A"/><path d="M10 54C22 40 34 28 52 12" fill="none" stroke="#1A1410" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+    </div><div class="qs-hero__main page-width">
+    <h1 class="qs-hero__title">
+      <span class="qs-hero__row">
+        <span class="qs-hero__l">Low &amp;</span>
+        <span class="qs-hero__gap"></span>
+        <span class="qs-hero__r qs-outline">Slow</span>
+      </span>
+      <span class="qs-hero__row">
+        <span class="qs-hero__l qs-outline">Done</span>
+        <span class="qs-hero__gap"></span>
+        <span class="qs-hero__r">Right</span>
+      </span>
+    </h1>
 
-    <div class="qs-hero__stage" style="--qs-accent: #C8102E">
-      <div class="qs-hero__ring" aria-hidden="true"></div>
-      <div class="qs-hero__disc" aria-hidden="true"></div>
-      <div class="qs-hero__word" aria-hidden="true"><span class="is-active">Original</span><span class="">Spicy</span><span class="">Gold</span><span class="">Reserve</span></div><div class="qs-stamp" aria-hidden="true">
+    <div class="qs-hero__stage"><div class="qs-stamp" aria-hidden="true">
   <svg viewBox="0 0 200 200">
     <defs><path id="qs-stamp-path-" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
     <text><textPath href="#qs-stamp-path-" textLength="482" lengthAdjust="spacing">Small batch · Made by hand · Small batch · Made by hand ·</textPath></text>
   </svg>
   <div class="qs-stamp__core">Q</div>
 </div>
-<div class="qs-hero__slides"><figure
-            class="qs-hero__slide is-active"
-            data-accent="#C8102E"
-            aria-hidden="false"
-            
-          >
-            <div class="qs-hero__float">
-              <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" class="qs-blend" alt="Q Sauce - Original" loading="eager" fetchpriority="high"></div>
-            </div><figcaption class="qs-hero__caption">
-                <div class="qs-hero__tag">
-                  <div><strong>Original</strong> <span>$10.99</span></div><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Original to cart">Add to cart</button></form></div>
-              </figcaption></figure><figure
-            class="qs-hero__slide"
-            data-accent="#F28C28"
-            aria-hidden="true"
-            
-          >
-            <div class="qs-hero__float">
-              <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" class="qs-blend" alt="Q Sauce - Spicy" loading="eager" fetchpriority="high"></div>
-            </div><figcaption class="qs-hero__caption">
-                <div class="qs-hero__tag">
-                  <div><strong>Spicy</strong> <span>$10.99</span></div><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Spicy to cart">Add to cart</button></form></div>
-              </figcaption></figure><figure
-            class="qs-hero__slide"
-            data-accent="#E8B923"
-            aria-hidden="true"
-            
-          >
-            <div class="qs-hero__float">
-              <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" class="qs-blend" alt="Q Sauce Gold" loading="eager" fetchpriority="high"></div>
-            </div><figcaption class="qs-hero__caption">
-                <div class="qs-hero__tag">
-                  <div><strong>Gold</strong> <span>$11.99</span></div><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Gold to cart">Add to cart</button></form></div>
-              </figcaption></figure><figure
-            class="qs-hero__slide"
-            data-accent="#5B2A1A"
-            aria-hidden="true"
-            
-          >
-            <div class="qs-hero__float">
-              <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" class="qs-blend" alt="Q Sauce Grand Reserve" loading="eager" fetchpriority="high"></div>
-            </div><figcaption class="qs-hero__caption">
-                <div class="qs-hero__tag">
-                  <div><strong>Grand Reserve</strong> <span>$12.99</span></div><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Grand Reserve to cart">Add to cart</button></form></div>
-              </figcaption></figure></div><div class="qs-hero__nav" role="tablist" aria-label="Choose a sauce"><button type="button" role="tab" class="qs-hero__dot" aria-selected="true" style="--dot: #C8102E">
-              <i></i>Original
-            </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #F28C28">
-              <i></i>Spicy
-            </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #E8B923">
-              <i></i>Gold
-            </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #5B2A1A">
-              <i></i>Reserve
-            </button></div></div>
+<figure class="qs-hero__slide is-active" data-accent="#C8102E" aria-hidden="false" >
+          <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="Q Sauce - Original" loading="eager" fetchpriority="high"></div>
+        </figure><figure class="qs-hero__slide" data-accent="#E4572E" aria-hidden="true" >
+          <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" alt="Q Sauce - Spicy" loading="lazy"></div>
+        </figure><figure class="qs-hero__slide" data-accent="#E8B923" aria-hidden="true" >
+          <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="Q Sauce Gold" loading="lazy"></div>
+        </figure><figure class="qs-hero__slide" data-accent="#8A6A2F" aria-hidden="true" >
+          <div class="qs-hero__bottle"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" alt="Q Sauce Grand Reserve" loading="lazy"></div>
+        </figure></div>
+
   </div>
+
+  <div class="qs-hero__bar page-width">
+    <div class="qs-hero__intro"><p class="qs-eyebrow">Craft BBQ sauces &amp; rubs</p><div class="qs-hero__text"><p>Made by hand in small batches, with flavors that reflect BBQ from Mississippi to Tennessee and the Carolinas.</p></div><div class="qs-hero__ctas"><a class="qs-btn" href="https://shopqsauce.com/collections/sauces">Shop sauces</a><a class="qs-btn qs-btn--ghost" href="https://shopqsauce.com/collections/rubs">Find your rub</a></div>
+    </div>
+    <div class="qs-hero__picker"><button type="button" class="qs-hero__arrow" data-qs-prev aria-label="Previous sauce"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="qs-hero__tags" aria-live="polite"><div class="qs-hero__tag is-active">
+          <div class="qs-hero__tag-name"><small>01 / 04</small><strong>Original</strong></div><span class="qs-hero__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn qs-btn--small" aria-label="Add Q Sauce - Original to cart">Add to cart</button></form></div><div class="qs-hero__tag">
+          <div class="qs-hero__tag-name"><small>02 / 04</small><strong>Spicy</strong></div><span class="qs-hero__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn qs-btn--small" aria-label="Add Q Sauce - Spicy to cart">Add to cart</button></form></div><div class="qs-hero__tag">
+          <div class="qs-hero__tag-name"><small>03 / 04</small><strong>Gold</strong></div><span class="qs-hero__price">$11.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn qs-btn--small" aria-label="Add Q Sauce Gold to cart">Add to cart</button></form></div><div class="qs-hero__tag">
+          <div class="qs-hero__tag-name"><small>04 / 04</small><strong>Grand Reserve</strong></div><span class="qs-hero__price">$12.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn qs-btn--small" aria-label="Add Q Sauce Grand Reserve to cart">Add to cart</button></form></div></div><button type="button" class="qs-hero__arrow" data-qs-next aria-label="Next sauce"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="qs-hero__nav" role="tablist" aria-label="Choose a sauce"><button type="button" role="tab" class="qs-hero__dot" aria-selected="true" style="--dot: #C8102E">
+            <i></i>Original
+          </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #E4572E">
+            <i></i>Spicy
+          </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #E8B923">
+            <i></i>Gold
+          </button><button type="button" role="tab" class="qs-hero__dot" aria-selected="false" style="--dot: #8A6A2F">
+            <i></i>Grand Reserve
+          </button></div></div>
 </section>
 
 
@@ -132,6 +168,125 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
     <svg class="qs-marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg><span class="qs-marquee__item" >The Carolinas</span>
     <svg class="qs-marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg></div>
   </div>
+</section>
+
+
+</div><div id="shopify-section-manifesto" class="qs-wrap"><section class="qs-section qs-manifesto qs-pad color-scheme-3 gradient">
+  <div class="page-width"><p class="qs-eyebrow">Who we are</p><p class="qs-manifesto__text"><span data-qs-split >Craft BBQ sauces</span> <span class="qs-manifesto__img" style="--bg: #C8102E" ><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="" loading="lazy"></span> <span data-qs-split >and rubs</span> <span class="qs-manifesto__img" style="--bg: #FCE477" ><img src="../claude/Q Sauce Staging Assets/02-rubs/the-longhorn-brisket-rub.png" alt="" loading="lazy"></span> <span data-qs-split >made by hand, in small batches,</span> <span class="qs-manifesto__img" style="--bg: #F28C28" ><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="" loading="lazy"></span> <span data-qs-split >from Mississippi to Tennessee and the Carolinas.</span> </p>
+  </div>
+</section>
+
+
+</div><div id="shopify-section-tags" class="qs-wrap"><section class="qs-section qs-tags qs-pad color-scheme-1 gradient" data-qs-tags>
+  <div class="page-width qs-tags__grid">
+    <div><p class="qs-eyebrow">What goes in</p><h2 class="qs-h2" data-qs-reveal>No <span class="qs-hl">shortcuts.</span></h2><div class="qs-lead"><p>Every bottle and every rub is made the slow way, by people who cook with it.</p></div></div>
+    <ul class="qs-tags__stack"><li class="qs-tag qs-tag--0" style="--bg: #1A1410; --fg: #F5F1E8" >
+          <i aria-hidden="true"></i>Small batch
+        </li><li class="qs-tag qs-tag--1" style="--bg: #C8102E; --fg: #F5F1E8" >
+          <i aria-hidden="true"></i>Made by hand
+        </li><li class="qs-tag qs-tag--2" style="--bg: #FCE477; --fg: #1A1410" >
+          <i aria-hidden="true"></i>Craft BBQ
+        </li><li class="qs-tag qs-tag--3" style="--bg: #F28C28; --fg: #1A1410" >
+          <i aria-hidden="true"></i>Johnson City, TN
+        </li></ul>
+  </div>
+</section>
+
+
+</div><div id="shopify-section-heat" class="qs-wrap"><section class="qs-section qs-heat qs-pad color-scheme-4 gradient" data-qs-heat>
+  <div class="page-width">
+    <div class="qs-head">
+      <div><p class="qs-eyebrow">The sauces</p><h2 class="qs-h2" data-qs-reveal>Pick your <span class="qs-hl">heat.</span></h2>
+      </div><div class="qs-lead"><p>From sweet and smoky to a slow-building kick. Tap a sauce to see where it sits.</p></div></div>
+
+    <div class="qs-heat__tabs" role="tablist" aria-label="Sauces"><button type="button" role="tab" id="qs-heat-tab-h1" aria-controls="qs-heat-panel-h1" class="qs-heat__tab" aria-selected="true">
+          <small>01</small>Original
+        </button><button type="button" role="tab" id="qs-heat-tab-h2" aria-controls="qs-heat-panel-h2" class="qs-heat__tab" aria-selected="false">
+          <small>02</small>Gold
+        </button><button type="button" role="tab" id="qs-heat-tab-h3" aria-controls="qs-heat-panel-h3" class="qs-heat__tab" aria-selected="false">
+          <small>03</small>Grand Reserve
+        </button><button type="button" role="tab" id="qs-heat-tab-h4" aria-controls="qs-heat-panel-h4" class="qs-heat__tab" aria-selected="false">
+          <small>04</small>Spicy
+        </button></div>
+
+    <div class="qs-heat__panels"><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h1" aria-labelledby="qs-heat-tab-h1"  >
+          <div class="qs-heat__media">
+            <span class="qs-heat__glow" aria-hidden="true"></span>
+            <span class="qs-heat__num" aria-hidden="true">01</span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="Q Sauce - Original" loading="lazy"></div>
+          <div class="qs-heat__info">
+            <h3 class="qs-heat__name">Original</h3>
+            <div class="qs-heat__meter">
+              <div class="qs-heat__flames" role="img" aria-label="Heat 1 out of 5"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+              <span class="qs-heat__label">Mild</span>
+            </div>
+            <div class="qs-heat__notes"><p>Sweet and tangy. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Ribs</li><li>Pulled pork</li><li>Chicken</li></ul><div class="qs-heat__buy">
+                <span class="qs-heat__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Original to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-original">Details</a>
+              </div></div>
+        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h2" aria-labelledby="qs-heat-tab-h2" hidden >
+          <div class="qs-heat__media">
+            <span class="qs-heat__glow" aria-hidden="true"></span>
+            <span class="qs-heat__num" aria-hidden="true">02</span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="Q Sauce Gold" loading="lazy"></div>
+          <div class="qs-heat__info">
+            <h3 class="qs-heat__name">Gold</h3>
+            <div class="qs-heat__meter">
+              <div class="qs-heat__flames" role="img" aria-label="Heat 2 out of 5"><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div>
+              <span class="qs-heat__label">Medium</span>
+            </div>
+            <div class="qs-heat__notes"><p>Carolina-style mustard sauce. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Pulled pork</li><li>Chicken</li><li>Sausage</li></ul><div class="qs-heat__buy">
+                <span class="qs-heat__price">$11.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Gold to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-gold">Details</a>
+              </div></div>
+        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h3" aria-labelledby="qs-heat-tab-h3" hidden >
+          <div class="qs-heat__media">
+            <span class="qs-heat__glow" aria-hidden="true"></span>
+            <span class="qs-heat__num" aria-hidden="true">03</span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" alt="Q Sauce Grand Reserve" loading="lazy"></div>
+          <div class="qs-heat__info">
+            <h3 class="qs-heat__name">Grand Reserve</h3>
+            <div class="qs-heat__meter">
+              <div class="qs-heat__flames" role="img" aria-label="Heat 3 out of 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div>
+              <span class="qs-heat__label">Warm</span>
+            </div>
+            <div class="qs-heat__notes"><p>Limited small-batch release. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Brisket</li><li>Ribs</li><li>Burgers</li></ul><div class="qs-heat__buy">
+                <span class="qs-heat__price">$12.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Grand Reserve to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-grand-reserve">Details</a>
+              </div></div>
+        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h4" aria-labelledby="qs-heat-tab-h4" hidden >
+          <div class="qs-heat__media">
+            <span class="qs-heat__glow" aria-hidden="true"></span>
+            <span class="qs-heat__num" aria-hidden="true">04</span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" alt="Q Sauce - Spicy" loading="lazy"></div>
+          <div class="qs-heat__info">
+            <h3 class="qs-heat__name">Spicy</h3>
+            <div class="qs-heat__meter">
+              <div class="qs-heat__flames" role="img" aria-label="Heat 4 out of 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></div>
+              <span class="qs-heat__label">Hot</span>
+            </div>
+            <div class="qs-heat__notes"><p>Sweet, tangy heat. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Wings</li><li>Ribs</li><li>Burgers</li></ul><div class="qs-heat__buy">
+                <span class="qs-heat__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Spicy to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-spicy">Details</a>
+              </div></div>
+        </div></div><div class="qs-scale" aria-label="Heat scale">
+        <div class="qs-scale__ends"><span>Sweet &amp; smoky</span><span>Bring the heat</span></div>
+        <div class="qs-scale__bar"><button type="button" class="qs-scale__mark" data-index="0" style="--pos: 0%" aria-pressed="true" aria-label="Original, heat 1 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="1" style="--pos: 25%" aria-pressed="false" aria-label="Gold, heat 2 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="2" style="--pos: 50%" aria-pressed="false" aria-label="Grand Reserve, heat 3 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="3" style="--pos: 75%" aria-pressed="false" aria-label="Spicy, heat 4 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" alt="" loading="lazy"></button></div>
+      </div></div>
+</section>
+
+
+</div><div id="shopify-section-stats" class="qs-wrap"><section class="qs-section qs-stats color-scheme-5 gradient" data-qs-stats>
+  <div class="page-width qs-stats__grid"><div class="qs-stat" >
+        <span class="qs-stat__num"><span data-qs-count="4">4</span></span>
+        <span class="qs-stat__label">Signature sauces</span>
+      </div><div class="qs-stat" >
+        <span class="qs-stat__num"><span data-qs-count="6">6</span></span>
+        <span class="qs-stat__label">Signature rubs</span>
+      </div><div class="qs-stat" >
+        <span class="qs-stat__num"><span data-qs-count="3">3</span></span>
+        <span class="qs-stat__label">BBQ regions in every batch</span>
+      </div></div>
 </section>
 
 
@@ -175,85 +330,6 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
           <div class="qs-step__text"><p>Glaze with Q Sauce in the last stretch, then let it rest before you slice. That's the good part.</p></div>
         </article></div>
   </div>
-</section>
-
-
-</div><div id="shopify-section-heat" class="qs-wrap"><section class="qs-section qs-heat qs-pad color-scheme-4 gradient" data-qs-heat>
-  <div class="page-width">
-    <div class="qs-head">
-      <div><p class="qs-eyebrow">The sauces</p><h2 class="qs-h2" data-qs-reveal>Pick your <span class="qs-hl">heat.</span></h2>
-      </div><div class="qs-lead"><p>From sweet and smoky to a slow-building kick. Tap a sauce to see where it sits.</p></div></div>
-
-    <div class="qs-heat__tabs" role="tablist" aria-label="Sauces"><button type="button" role="tab" id="qs-heat-tab-h1" aria-controls="qs-heat-panel-h1" class="qs-heat__tab" aria-selected="true">
-          <small>01</small>Original
-        </button><button type="button" role="tab" id="qs-heat-tab-h2" aria-controls="qs-heat-panel-h2" class="qs-heat__tab" aria-selected="false">
-          <small>02</small>Gold
-        </button><button type="button" role="tab" id="qs-heat-tab-h3" aria-controls="qs-heat-panel-h3" class="qs-heat__tab" aria-selected="false">
-          <small>03</small>Grand Reserve
-        </button><button type="button" role="tab" id="qs-heat-tab-h4" aria-controls="qs-heat-panel-h4" class="qs-heat__tab" aria-selected="false">
-          <small>04</small>Spicy
-        </button></div>
-
-    <div class="qs-heat__panels"><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h1" aria-labelledby="qs-heat-tab-h1"  >
-          <div class="qs-heat__media">
-            <span class="qs-disc" aria-hidden="true"></span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" class="qs-blend" alt="Q Sauce - Original" loading="lazy"></div>
-          <div class="qs-heat__info">
-            <h3 class="qs-heat__name">Original</h3>
-            <div class="qs-heat__meter">
-              <div class="qs-heat__flames" role="img" aria-label="Heat 1 out of 5"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
-              <span class="qs-heat__label">Mild</span>
-            </div>
-            <div class="qs-heat__notes"><p>Sweet and tangy. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Ribs</li><li>Pulled pork</li><li>Chicken</li></ul><div class="qs-heat__buy">
-                <span class="qs-heat__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Original to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-original">Details</a>
-              </div></div>
-        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h2" aria-labelledby="qs-heat-tab-h2" hidden >
-          <div class="qs-heat__media">
-            <span class="qs-disc" aria-hidden="true"></span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" class="qs-blend" alt="Q Sauce Gold" loading="lazy"></div>
-          <div class="qs-heat__info">
-            <h3 class="qs-heat__name">Gold</h3>
-            <div class="qs-heat__meter">
-              <div class="qs-heat__flames" role="img" aria-label="Heat 2 out of 5"><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div>
-              <span class="qs-heat__label">Medium</span>
-            </div>
-            <div class="qs-heat__notes"><p>Carolina-style mustard sauce. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Pulled pork</li><li>Chicken</li><li>Sausage</li></ul><div class="qs-heat__buy">
-                <span class="qs-heat__price">$11.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Gold to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-gold">Details</a>
-              </div></div>
-        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h3" aria-labelledby="qs-heat-tab-h3" hidden >
-          <div class="qs-heat__media">
-            <span class="qs-disc" aria-hidden="true"></span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" class="qs-blend" alt="Q Sauce Grand Reserve" loading="lazy"></div>
-          <div class="qs-heat__info">
-            <h3 class="qs-heat__name">Grand Reserve</h3>
-            <div class="qs-heat__meter">
-              <div class="qs-heat__flames" role="img" aria-label="Heat 3 out of 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div>
-              <span class="qs-heat__label">Warm</span>
-            </div>
-            <div class="qs-heat__notes"><p>Limited small-batch release. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Brisket</li><li>Ribs</li><li>Burgers</li></ul><div class="qs-heat__buy">
-                <span class="qs-heat__price">$12.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce Grand Reserve to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-grand-reserve">Details</a>
-              </div></div>
-        </div><div class="qs-heat__panel" role="tabpanel" id="qs-heat-panel-h4" aria-labelledby="qs-heat-tab-h4" hidden >
-          <div class="qs-heat__media">
-            <span class="qs-disc" aria-hidden="true"></span><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" class="qs-blend" alt="Q Sauce - Spicy" loading="lazy"></div>
-          <div class="qs-heat__info">
-            <h3 class="qs-heat__name">Spicy</h3>
-            <div class="qs-heat__meter">
-              <div class="qs-heat__flames" role="img" aria-label="Heat 4 out of 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></div>
-              <span class="qs-heat__label">Hot</span>
-            </div>
-            <div class="qs-heat__notes"><p>Sweet, tangy heat. (Draft line: the product description from Shopify shows here on the real site.)</p></div><ul class="qs-heat__pairs" aria-label="Good on"><li>Wings</li><li>Ribs</li><li>Burgers</li></ul><div class="qs-heat__buy">
-                <span class="qs-heat__price">$10.99</span><form onsubmit="this.querySelector('button').textContent='Preview only';return false"><input type="hidden" name="id" value="1">
-      <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="qs-btn " aria-label="Add Q Sauce - Spicy to cart">Add to cart</button></form><a class="qs-link" href="https://shopqsauce.com/products/q-sauce-spicy">Details</a>
-              </div></div>
-        </div></div><div class="qs-scale" aria-label="Heat scale">
-        <div class="qs-scale__ends"><span>Sweet &amp; smoky</span><span>Bring the heat</span></div>
-        <div class="qs-scale__bar"><button type="button" class="qs-scale__mark" data-index="0" style="--pos: 0%" aria-pressed="true" aria-label="Original, heat 1 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-original.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="1" style="--pos: 25%" aria-pressed="false" aria-label="Gold, heat 2 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-gold.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="2" style="--pos: 50%" aria-pressed="false" aria-label="Grand Reserve, heat 3 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-grand-reserve.png" alt="" loading="lazy"></button><button type="button" class="qs-scale__mark" data-index="3" style="--pos: 75%" aria-pressed="false" aria-label="Spicy, heat 4 of 5"><img src="../claude/Q Sauce Staging Assets/01-sauces/q-sauce-spicy.png" alt="" loading="lazy"></button></div>
-      </div></div>
 </section>
 
 
@@ -364,7 +440,7 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
 </section>
 
 
-</div><div id="shopify-section-kits" class="qs-wrap"><section class="qs-section qs-pad color-scheme-1 gradient">
+</div><div id="shopify-section-kits" class="qs-wrap"><section class="qs-section qs-pad color-scheme-3 gradient">
   <div class="page-width">
     <div class="qs-head">
       <div><p class="qs-eyebrow">Kits</p><h2 class="qs-h2" data-qs-reveal>Ready to <span class="qs-hl">fire up.</span></h2></div><a class="qs-btn qs-btn--ghost" href="https://shopqsauce.com/collections/kits">View all 4</a></div>
@@ -401,7 +477,7 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
 </section>
 
 
-</div><div id="shopify-section-gifts" class="qs-wrap"><section class="qs-section qs-pad color-scheme-3 gradient">
+</div><div id="shopify-section-gifts" class="qs-wrap"><section class="qs-section qs-pad color-scheme-2 gradient">
   <div class="page-width">
     <div class="qs-head">
       <div><p class="qs-eyebrow">Gift cards &amp; boxes</p><h2 class="qs-h2" data-qs-reveal>Give the <span class="qs-hl">good stuff.</span></h2></div><a class="qs-btn qs-btn--ghost" href="https://shopqsauce.com/collections/gift-boxes">View all 6</a></div>
@@ -438,7 +514,7 @@ html{font-size:62.5%}body{margin:0;font-family:var(--font-body-family);font-size
 </section>
 
 
-</div><div id="shopify-section-tools" class="qs-wrap"><section class="qs-section qs-pad color-scheme-2 gradient">
+</div><div id="shopify-section-tools" class="qs-wrap"><section class="qs-section qs-pad color-scheme-3 gradient">
   <div class="page-width">
     <div class="qs-head">
       <div><p class="qs-eyebrow">Smoking &amp; grilling tools</p><h2 class="qs-h2" data-qs-reveal>Tools of <span class="qs-hl">the pit.</span></h2></div><a class="qs-btn qs-btn--ghost" href="https://shopqsauce.com/collections/smoking-grilling-tools">View all 4</a></div>

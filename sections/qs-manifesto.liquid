@@ -1,0 +1,40 @@
+{%- comment -%} Big centred statement that fills in word by word, with small product images inside the sentence. {%- endcomment -%}
+<section class="qs-section qs-manifesto qs-pad color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank -%}<p class="qs-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <p class="qs-manifesto__text">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'image' -%}
+          {%- assign img = block.settings.image | default: block.settings.product.featured_image -%}
+          <span class="qs-manifesto__img" style="--bg: {{ block.settings.bg }}" {{ block.shopify_attributes }}>
+            {%- if img -%}{{ img | image_url: width: 300 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+          </span>
+        {%- else -%}
+          <span data-qs-split {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+        {%- endif -%}
+        {{ ' ' }}
+      {%- endfor -%}
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Big statement",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "Who we are" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    { "type": "text", "name": "Words", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Craft BBQ sauce" } ] },
+    { "type": "image", "name": "Inline image", "settings": [
+      { "type": "product", "id": "product", "label": "Use a product's image" },
+      { "type": "image_picker", "id": "image", "label": "Or pick an image" },
+      { "type": "color", "id": "bg", "label": "Background", "default": "#FCE477" }
+    ] }
+  ],
+  "presets": [ { "name": "QS · Big statement", "blocks": [ { "type": "text" }, { "type": "image" }, { "type": "text" } ] } ]
+}
+{% endschema %}

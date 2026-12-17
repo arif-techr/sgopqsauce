@@ -1,0 +1,11 @@
+{%- comment -%} Original decorative SVG shapes. Usage: {% render 'qs-decor', shape: 'flame' %} (flame | pepper | spark | leaf) {%- endcomment -%}
+{%- case shape -%}
+  {%- when 'pepper' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M38 14c3-6 9-8 14-6-4 1-7 4-8 8" fill="none" stroke="#5E8C3A" stroke-width="4" stroke-linecap="round"/><path d="M40 15c8 3 12 11 9 20-4 13-17 23-37 23 12-6 15-14 16-24 1-11 5-21 12-19z" fill="#C8102E"/><path d="M41 22c4 2 5 7 4 11" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/></svg>
+  {%- when 'spark' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 2l7 23 23 7-23 7-7 23-7-23L2 32l23-7z" fill="#FCE477"/></svg>
+  {%- when 'leaf' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 56C6 30 22 10 56 8c2 30-14 48-40 48" fill="#5E8C3A"/><path d="M10 54C22 40 34 28 52 12" fill="none" stroke="#1A1410" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/></svg>
+  {%- else -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M33 2c4 12 18 18 18 36a19 19 0 0 1-38 0c0-8 4-13 8-17 1 6 4 9 7 9 0-10 1-19 5-28z" fill="#F28C28"/><path d="M33 30c3 6 8 9 8 16a9 9 0 0 1-18 0c0-4 2-7 4-9 1 3 2 4 4 4 0-4 0-7 2-11z" fill="#FCE477"/></svg>
+{%- endcase -%}

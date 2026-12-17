@@ -39,6 +39,9 @@ const collections = {
   'smoking-grilling-tools': coll('smoking-grilling-tools', byFolder['07-grilling-tools']), merch: coll('merch', byFolder['08-merch']),
 };
 
+const MENU = { links: [['Sauces','sauces'],['Rubs','rubs'],['Merch','merch'],['Gift Boxes','gift-boxes']].map(([title,h]) => ({ title, url: LIVE + '/collections/' + h, current: false })) };
+const GLOBALS = { routes: { all_products_collection_url: LIVE + '/collections/all', root_url: '#', cart_url: LIVE + '/cart' }, shop: { name: 'Q Sauce' }, cart: { item_count: 0 }, request: { design_mode: false, page_type: 'index' } };
+
 // ---------- liquid engine with Shopify-ish filters/tags ----------
 const engine = new Liquid({ root: [path.join(T, 'snippets')], extname: '.liquid', strictFilters: false, jsTruthy: false });
 const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
@@ -58,6 +61,8 @@ function schemaOf(src) { const m = /{% schema %}([\s\S]*?){% endschema %}/.exec(
 function resolve(def, v) { if (v === undefined) v = def.default;
   if (def.type === 'product') return products[v] || '';
   if (def.type === 'collection') return collections[v] || '';
+  if (def.type === 'link_list') return MENU;
+  if (def.type === 'image_picker') return def.id === 'logo' ? { src: '../' + ASSETS + '/00-brand/q-sauce-logo-full-color.png', alt: 'Q Sauce' } : '';
   if (typeof v === 'string' && v.startsWith('shopify://')) return LIVE + '/' + v.slice(10);
   return v === undefined ? '' : v; }
 function settingsFor(defs, vals) { const o = {}; for (const d of defs || []) if (d.id) o[d.id] = resolve(d, (vals || {})[d.id]); return o; }
@@ -65,11 +70,11 @@ function settingsFor(defs, vals) { const o = {}; for (const d of defs || []) if 
 async function renderSection(id, data) {
   const src = fs.readFileSync(path.join(T, 'sections', data.type + '.liquid'), 'utf8');
   const sch = schemaOf(src);
-  const blocks = (data.block_order || []).map((bid) => { const b = data.blocks[bid]; const bd = sch.blocks.find((x) => x.type === b.type);
+  const blocks = (data.block_order || []).filter((bid) => sch.blocks).map((bid) => { const b = data.blocks[bid]; const bd = sch.blocks.find((x) => x.type === b.type);
     return { id: bid, type: b.type, settings: settingsFor(bd.settings, b.settings), shopify_attributes: '' }; });
   const section = { id, settings: settingsFor(sch.settings, data.settings), blocks };
   const body = src.replace(/{% schema %}[\s\S]*{% endschema %}/, '');
-  const html = await engine.parseAndRender(body, { section, routes: { all_products_collection_url: LIVE + '/collections/all' } });
+  const html = await engine.parseAndRender(body, { section, ...GLOBALS });
   return `<div id="shopify-section-${id}" class="${sch.class || ''}">${html}</div>`;
 }
 
@@ -79,6 +84,9 @@ async function renderSection(id, data) {
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
   const schemeCSS = Object.entries(preset.color_schemes).map(([k, v]) => `.color-${k}{--color-background:${hex(v.settings.background)};--color-foreground:${hex(v.settings.text)};--color-button:${hex(v.settings.button)};--color-button-text:${hex(v.settings.button_label)};}`).join('\n');
   const idx = JSON.parse(fs.readFileSync(path.join(T, 'templates/index.json'), 'utf8'));
+  const head = JSON.parse(fs.readFileSync(path.join(T, 'sections/header-group.json'), 'utf8'));
+  const header = await renderSection('header', head.sections.header);
+  const pre = await engine.parseAndRender("{% render 'qs-preloader' %}", GLOBALS);
   const foot = JSON.parse(fs.readFileSync(path.join(T, 'sections/footer-group.json'), 'utf8'));
   let main = ''; for (const id of idx.order) main += await renderSection(id, idx.sections[id]);
   const wm = await renderSection('wordmark', foot.sections.wordmark);
@@ -98,8 +106,7 @@ ${schemeCSS}
 </style>
 <link rel="stylesheet" href="../assets/lenis.css"><link rel="stylesheet" href="../assets/qsauce-brand.css"><link rel="stylesheet" href="../assets/qsauce-sections.css">
 </head><body>
-<div class="mock-bar">Craft BBQ sauces &amp; rubs · made by hand in small batches</div>
-<header class="mock-header"><img src="../${ASSETS}/00-brand/q-sauce-logo-full-color.png" alt="Q Sauce"><nav><span>Sauces</span><span>Rubs</span><span>Merch</span><span>Gift Boxes</span></nav><span>Cart (0)</span></header>
+${pre}${header}
 <main>${main}</main>${wm}<div class="mock-foot">Design preview · the Shopify footer (newsletter, links, policies) appears here on the real site.</div>
 <script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="../assets/SplitText.min.js"></script><script src="../assets/lenis.min.js"></script>
 <script src="../assets/qsauce-motion.js"></script><script src="../assets/qsauce-sections.js"></script>

@@ -20,42 +20,98 @@
   function initHero(root) {
     if (root.dataset.qsReady) return; root.dataset.qsReady = '1';
     const slides = [...root.querySelectorAll('.qs-hero__slide')];
-    const words = [...root.querySelectorAll('.qs-hero__word span')];
+    const tags = [...root.querySelectorAll('.qs-hero__tag')];
     const dots = [...root.querySelectorAll('.qs-hero__dot')];
     const stage = root.querySelector('.qs-hero__stage');
-    if (slides.length < 2) return;
     let cur = 0, timer;
     function go(n) {
+      n = (n + slides.length) % slides.length;
       if (n === cur) return;
       const prev = slides[cur];
       prev.classList.remove('is-active'); prev.classList.add('is-leaving'); prev.setAttribute('aria-hidden', 'true');
-      setTimeout(() => prev.classList.remove('is-leaving'), 800);
+      setTimeout(() => prev.classList.remove('is-leaving'), 900);
       cur = n;
       slides[cur].classList.add('is-active'); slides[cur].setAttribute('aria-hidden', 'false');
-      words.forEach((w, i) => w.classList.toggle('is-active', i === cur));
+      tags.forEach((t, i) => t.classList.toggle('is-active', i === cur));
       select(dots, cur);
-      stage.style.setProperty('--qs-accent', slides[cur].dataset.accent);
+      root.style.setProperty('--qs-accent', slides[cur].dataset.accent);
     }
+    root.qsGo = go;
+    const delay = parseInt(root.dataset.autoplay, 10) || 0;
+    function restart() { clearInterval(timer); if (delay && !reduce && slides.length > 1) timer = setInterval(() => go(cur + 1), delay * 1000); }
     dots.forEach((d, i) => d.addEventListener('click', () => { go(i); restart(); }));
     keyNav(dots, (n) => { go(n); restart(); });
-    const delay = parseInt(root.dataset.autoplay, 10) || 0;
-    function restart() { clearInterval(timer); if (delay && !reduce) timer = setInterval(() => go((cur + 1) % slides.length), delay * 1000); }
+    root.querySelector('[data-qs-prev]')?.addEventListener('click', () => { go(cur - 1); restart(); });
+    root.querySelector('[data-qs-next]')?.addEventListener('click', () => { go(cur + 1); restart(); });
     root.addEventListener('mouseenter', () => clearInterval(timer));
     root.addEventListener('mouseleave', restart);
+    root.addEventListener('focusin', () => clearInterval(timer));
     restart();
-    // gentle mouse parallax on the bottle
+    // bottle and floating shapes drift with the mouse
     if (!reduce && window.matchMedia('(pointer:fine)').matches) {
-      stage.addEventListener('mousemove', (e) => {
-        const r = stage.getBoundingClientRect();
+      const floaties = [...root.querySelectorAll('.qs-floaty')];
+      root.addEventListener('mousemove', (e) => {
+        const r = root.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        stage.querySelectorAll('.qs-hero__bottle').forEach((b) => { b.style.transform = `translate(${x * 18}px, ${y * 18}px) rotate(${x * 4}deg)`; });
+        stage.querySelectorAll('.qs-hero__bottle').forEach((b) => { b.style.transform = `translate(${x * 26}px, ${y * 18}px) rotate(${x * 5}deg)`; });
+        floaties.forEach((f, i) => { const d = 14 + (i % 3) * 14; f.style.transform = `translate(${-x * d}px, ${-y * d}px)`; });
       });
-      stage.addEventListener('mouseleave', () => stage.querySelectorAll('.qs-hero__bottle').forEach((b) => { b.style.transform = ''; }));
     }
     if (window.gsap && !reduce) {
-      gsap.from(root.querySelectorAll('.qs-hero__title .qs-line, .qs-hero__text, .qs-hero__ctas, .qs-eyebrow'), { y: 60, autoAlpha: 0, duration: 1, stagger: .1, ease: 'power3.out', delay: .1 });
-      gsap.from(stage, { scale: .85, autoAlpha: 0, duration: 1.2, ease: 'power3.out', delay: .25 });
+      const wait = document.querySelector('.qs-preloader') ? 1.5 : .1;
+      gsap.from(root.querySelectorAll('.qs-hero__l'), { xPercent: -30, autoAlpha: 0, duration: 1.1, stagger: .12, ease: 'power3.out', delay: wait });
+      gsap.from(root.querySelectorAll('.qs-hero__r'), { xPercent: 30, autoAlpha: 0, duration: 1.1, stagger: .12, ease: 'power3.out', delay: wait });
+      gsap.from(stage, { yPercent: 30, scale: .7, autoAlpha: 0, duration: 1.3, ease: 'power3.out', delay: wait + .15 });
+      gsap.from(root.querySelectorAll('.qs-hero__eyebrow, .qs-hero__bar > *, .qs-hero__arrow, .qs-floaty'), { autoAlpha: 0, y: 30, duration: .8, stagger: .05, ease: 'power2.out', delay: wait + .5 });
     }
+  }
+
+  /* ---------- header overlay menu ---------- */
+  function initHeader(root) {
+    if (root.dataset.qsReady) return; root.dataset.qsReady = '1';
+    const btn = root.querySelector('.qs-header__toggle');
+    const label = root.querySelector('.qs-header__toggle-label');
+    const menu = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!menu) return;
+    function set(open) {
+      document.documentElement.classList.toggle('qs-menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
+      label.textContent = open ? label.dataset.close : label.dataset.open;
+      if (window.qsLenis) open ? window.qsLenis.stop() : window.qsLenis.start();
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) menu.querySelector('a')?.focus({ preventScroll: true }); else btn.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') set(false); });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  }
+
+  /* ---------- falling tags ---------- */
+  function initTags(root) {
+    if (root.dataset.qsReady || !window.gsap || !window.ScrollTrigger || reduce) return; root.dataset.qsReady = '1';
+    const tags = root.querySelectorAll('.qs-tag');
+    tags.forEach((tag, i) => {
+      gsap.from(tag, { y: -innerHeight * .9, rotation: (i % 2 ? 1 : -1) * (25 + i * 8), autoAlpha: 0, ease: 'bounce.out', duration: 1.1, delay: (tags.length - 1 - i) * .16,
+        scrollTrigger: { trigger: root.querySelector('.qs-tags__stack'), start: 'top 70%', toggleActions: 'play none none none' } });
+    });
+  }
+
+  /* ---------- count-up numbers ---------- */
+  function initStats(root) {
+    if (root.dataset.qsReady) return; root.dataset.qsReady = '1';
+    const nums = [...root.querySelectorAll('[data-qs-count]')];
+    if (reduce || !('IntersectionObserver' in window)) return;
+    nums.forEach((el) => { el.textContent = '0'; });
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      io.disconnect();
+      nums.forEach((el) => {
+        const end = parseFloat(el.dataset.qsCount) || 0, t0 = performance.now(), dur = 1400;
+        (function tick(now) { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+      });
+    }, { threshold: .4 });
+    io.observe(root);
   }
 
   /* ---------- low & slow story ---------- */
@@ -125,6 +181,9 @@
   function initAll(scope) {
     const s = scope || document;
     s.querySelectorAll('[data-qs-hero]').forEach(initHero);
+    s.querySelectorAll('[data-qs-header]').forEach(initHeader);
+    s.querySelectorAll('[data-qs-tags]').forEach(initTags);
+    s.querySelectorAll('[data-qs-stats]').forEach(initStats);
     s.querySelectorAll('[data-qs-story]').forEach(initStory);
     s.querySelectorAll('[data-qs-heat]').forEach(initHeat);
     s.querySelectorAll('[data-qs-finder]').forEach(initFinder);
@@ -137,7 +196,7 @@
   // theme editor: selecting a block jumps to it
   document.addEventListener('shopify:block:select', (e) => {
     const el = e.target;
-    if (el.matches('.qs-hero__slide')) { const root = el.closest('[data-qs-hero]'); const i = [...root.querySelectorAll('.qs-hero__slide')].indexOf(el); root.querySelectorAll('.qs-hero__dot')[i]?.click(); }
+    if (el.matches('.qs-hero__slide')) { const root = el.closest('[data-qs-hero]'); root.qsGo?.([...root.querySelectorAll('.qs-hero__slide')].indexOf(el)); }
     if (el.matches('.qs-heat__panel')) { const root = el.closest('[data-qs-heat]'); const i = [...root.querySelectorAll('.qs-heat__panel')].indexOf(el); root.querySelectorAll('.qs-heat__tab')[i]?.click(); }
     if (el.matches('.qs-finder__result')) { const root = el.closest('[data-qs-finder]'); const i = [...root.querySelectorAll('.qs-finder__result')].indexOf(el); root.querySelectorAll('.qs-finder__chip')[i]?.click(); }
   });

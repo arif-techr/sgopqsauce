@@ -3,50 +3,156 @@
     "hero": {
       "type": "qs-hero",
       "blocks": {
-        "original": { "type": "bottle", "settings": { "product": "q-sauce-original", "word": "Original", "label": "Original", "accent": "#C8102E" } },
-        "spicy": { "type": "bottle", "settings": { "product": "q-sauce-spicy", "word": "Spicy", "label": "Spicy", "accent": "#F28C28" } },
-        "gold": { "type": "bottle", "settings": { "product": "q-sauce-gold", "word": "Gold", "label": "Gold", "accent": "#E8B923" } },
-        "reserve": { "type": "bottle", "settings": { "product": "q-sauce-grand-reserve", "word": "Reserve", "label": "Grand Reserve", "accent": "#5B2A1A" } }
+        "original": {
+          "type": "bottle",
+          "settings": {
+            "product": "q-sauce-original",
+            "label": "Original",
+            "accent": "#C8102E"
+          }
+        },
+        "spicy": {
+          "type": "bottle",
+          "settings": {
+            "product": "q-sauce-spicy",
+            "label": "Spicy",
+            "accent": "#E4572E"
+          }
+        },
+        "gold": {
+          "type": "bottle",
+          "settings": {
+            "product": "q-sauce-gold",
+            "label": "Gold",
+            "accent": "#E8B923"
+          }
+        },
+        "reserve": {
+          "type": "bottle",
+          "settings": {
+            "product": "q-sauce-grand-reserve",
+            "label": "Grand Reserve",
+            "accent": "#8A6A2F"
+          }
+        }
       },
-      "block_order": ["original", "spicy", "gold", "reserve"],
+      "block_order": [
+        "original",
+        "spicy",
+        "gold",
+        "reserve"
+      ],
       "settings": {
         "eyebrow": "Craft BBQ sauces & rubs",
-        "title_1": "Low &",
-        "title_2": "Slow",
-        "title_3": "Done right",
+        "title_l1": "Low &",
+        "title_r1": "Slow",
+        "title_l2": "Done",
+        "title_r2": "Right",
         "text": "<p>Made by hand in small batches, with flavors that reflect BBQ from Mississippi to Tennessee and the Carolinas.</p>",
         "button_label": "Shop sauces",
         "button_link": "shopify://collections/sauces",
         "button_label_2": "Find your rub",
         "button_link_2": "shopify://collections/rubs",
+        "show_decor": true,
         "show_stamp": true,
         "stamp_text": "Small batch · Made by hand ·",
         "stamp_core": "Q",
         "autoplay": 6,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       }
     },
     "ticker": {
       "type": "qs-marquee",
       "blocks": {
-        "t1": { "type": "item", "settings": { "text": "Small batch" } },
-        "t2": { "type": "item", "settings": { "text": "Made by hand" } },
-        "t3": { "type": "item", "settings": { "text": "Mississippi" } },
-        "t4": { "type": "item", "settings": { "text": "Tennessee" } },
-        "t5": { "type": "item", "settings": { "text": "The Carolinas" } }
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "Small batch"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "Made by hand"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Mississippi"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Tennessee"
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "text": "The Carolinas"
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3", "t4", "t5"],
-      "settings": { "speed": 35, "color_scheme": "scheme-5" }
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "settings": {
+        "speed": 35,
+        "color_scheme": "scheme-5"
+      }
     },
     "story": {
       "type": "qs-story",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Season it right", "text": "<p>A good rub goes on early, so the flavor works its way in before the meat ever sees smoke.</p>", "hours": 1, "temp": 225 } },
-        "s2": { "type": "step", "settings": { "title": "Hold it at 225°", "text": "<p>Low heat, steady smoke. This is where the bark forms and patience starts to pay off.</p>", "hours": 6, "temp": 225 } },
-        "s3": { "type": "step", "settings": { "title": "Push through the stall", "text": "<p>Halfway through, the temperature stalls. Pitmasters wrap it, keep the fire honest and wait it out.</p>", "hours": 10, "temp": 250 } },
-        "s4": { "type": "step", "settings": { "title": "Sauce it, rest it", "text": "<p>Glaze with Q Sauce in the last stretch, then let it rest before you slice. That's the good part.</p>", "hours": 14, "temp": 200 } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Season it right",
+            "text": "<p>A good rub goes on early, so the flavor works its way in before the meat ever sees smoke.</p>",
+            "hours": 1,
+            "temp": 225
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Hold it at 225°",
+            "text": "<p>Low heat, steady smoke. This is where the bark forms and patience starts to pay off.</p>",
+            "hours": 6,
+            "temp": 225
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Push through the stall",
+            "text": "<p>Halfway through, the temperature stalls. Pitmasters wrap it, keep the fire honest and wait it out.</p>",
+            "hours": 10,
+            "temp": 250
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Sauce it, rest it",
+            "text": "<p>Glaze with Q Sauce in the last stretch, then let it rest before you slice. That's the good part.</p>",
+            "hours": 14,
+            "temp": 200
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3", "s4"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
       "settings": {
         "eyebrow": "The Q Sauce way",
         "heading": "Good BBQ takes",
@@ -59,12 +165,49 @@
     "heat": {
       "type": "qs-heat",
       "blocks": {
-        "h1": { "type": "sauce", "settings": { "product": "q-sauce-original", "name": "Original", "heat": 1, "pairs": "Ribs, Pulled pork, Chicken" } },
-        "h2": { "type": "sauce", "settings": { "product": "q-sauce-gold", "name": "Gold", "heat": 2, "pairs": "Pulled pork, Chicken, Sausage" } },
-        "h3": { "type": "sauce", "settings": { "product": "q-sauce-grand-reserve", "name": "Grand Reserve", "heat": 3, "pairs": "Brisket, Ribs, Burgers" } },
-        "h4": { "type": "sauce", "settings": { "product": "q-sauce-spicy", "name": "Spicy", "heat": 4, "pairs": "Wings, Ribs, Burgers" } }
+        "h1": {
+          "type": "sauce",
+          "settings": {
+            "product": "q-sauce-original",
+            "name": "Original",
+            "heat": 1,
+            "pairs": "Ribs, Pulled pork, Chicken"
+          }
+        },
+        "h2": {
+          "type": "sauce",
+          "settings": {
+            "product": "q-sauce-gold",
+            "name": "Gold",
+            "heat": 2,
+            "pairs": "Pulled pork, Chicken, Sausage"
+          }
+        },
+        "h3": {
+          "type": "sauce",
+          "settings": {
+            "product": "q-sauce-grand-reserve",
+            "name": "Grand Reserve",
+            "heat": 3,
+            "pairs": "Brisket, Ribs, Burgers"
+          }
+        },
+        "h4": {
+          "type": "sauce",
+          "settings": {
+            "product": "q-sauce-spicy",
+            "name": "Spicy",
+            "heat": 4,
+            "pairs": "Wings, Ribs, Burgers"
+          }
+        }
       },
-      "block_order": ["h1", "h2", "h3", "h4"],
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
       "settings": {
         "eyebrow": "The sauces",
         "heading": "Pick your",
@@ -80,14 +223,57 @@
     "finder": {
       "type": "qs-rub-finder",
       "blocks": {
-        "brisket": { "type": "match", "settings": { "protein": "Brisket", "product": "the-longhorn-brisket-rub" } },
-        "steak": { "type": "match", "settings": { "protein": "Steak", "product": "moo-cow-steak-rub" } },
-        "poultry": { "type": "match", "settings": { "protein": "Chicken & turkey", "product": "the-clucker-poultry-rub" } },
-        "ribs": { "type": "match", "settings": { "protein": "Ribs & seafood", "product": "honey-pecan-bbq-rub" } },
-        "pork": { "type": "match", "settings": { "protein": "Pork & bark", "product": "ole-smokey-bbq-rub" } },
-        "all": { "type": "match", "settings": { "protein": "A bit of everything", "product": "ole-faithful-all-purpose-bbq-rub" } }
+        "brisket": {
+          "type": "match",
+          "settings": {
+            "protein": "Brisket",
+            "product": "the-longhorn-brisket-rub"
+          }
+        },
+        "steak": {
+          "type": "match",
+          "settings": {
+            "protein": "Steak",
+            "product": "moo-cow-steak-rub"
+          }
+        },
+        "poultry": {
+          "type": "match",
+          "settings": {
+            "protein": "Chicken & turkey",
+            "product": "the-clucker-poultry-rub"
+          }
+        },
+        "ribs": {
+          "type": "match",
+          "settings": {
+            "protein": "Ribs & seafood",
+            "product": "honey-pecan-bbq-rub"
+          }
+        },
+        "pork": {
+          "type": "match",
+          "settings": {
+            "protein": "Pork & bark",
+            "product": "ole-smokey-bbq-rub"
+          }
+        },
+        "all": {
+          "type": "match",
+          "settings": {
+            "protein": "A bit of everything",
+            "product": "ole-faithful-all-purpose-bbq-rub"
+          }
+        }
       },
-      "block_order": ["brisket", "steak", "poultry", "ribs", "pork", "all"],
+      "block_order": [
+        "brisket",
+        "steak",
+        "poultry",
+        "ribs",
+        "pork",
+        "all"
+      ],
       "settings": {
         "eyebrow": "The rubs",
         "heading": "What are you",
@@ -101,11 +287,42 @@
     "trio": {
       "type": "qs-trio",
       "blocks": {
-        "c1": { "type": "card", "settings": { "product": "moo-cow-brisket-collection", "for": "For brisket", "name": "Moo Cow Brisket", "big_word": "Beef", "bg": "#FCE477" } },
-        "c2": { "type": "card", "settings": { "product": "whole-hog-collection", "for": "For pork", "name": "Whole Hog", "big_word": "Pork", "bg": "#F4A261" } },
-        "c3": { "type": "card", "settings": { "product": "yardbird-collection", "for": "For poultry", "name": "Yardbird", "big_word": "Bird", "bg": "#E9D8B4" } }
+        "c1": {
+          "type": "card",
+          "settings": {
+            "product": "moo-cow-brisket-collection",
+            "for": "For brisket",
+            "name": "Moo Cow Brisket",
+            "big_word": "Beef",
+            "bg": "#FCE477"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "product": "whole-hog-collection",
+            "for": "For pork",
+            "name": "Whole Hog",
+            "big_word": "Pork",
+            "bg": "#F4A261"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "product": "yardbird-collection",
+            "for": "For poultry",
+            "name": "Yardbird",
+            "big_word": "Bird",
+            "bg": "#E9D8B4"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3"],
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
       "settings": {
         "eyebrow": "Curated collections",
         "heading": "Cook the",
@@ -127,7 +344,7 @@
         "show_add": true,
         "show_view_all": true,
         "swipe_mobile": true,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     },
     "gifts": {
@@ -142,7 +359,7 @@
         "show_add": true,
         "show_view_all": true,
         "swipe_mobile": true,
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-2"
       }
     },
     "tools": {
@@ -157,7 +374,7 @@
         "show_add": true,
         "show_view_all": true,
         "swipe_mobile": true,
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       }
     },
     "merch": {
@@ -187,7 +404,172 @@
         "count": 5,
         "color_scheme": "scheme-5"
       }
+    },
+    "manifesto": {
+      "type": "qs-manifesto",
+      "blocks": {
+        "m1": {
+          "type": "text",
+          "settings": {
+            "text": "Craft BBQ sauces"
+          }
+        },
+        "m2": {
+          "type": "image",
+          "settings": {
+            "product": "q-sauce-original",
+            "bg": "#C8102E"
+          }
+        },
+        "m3": {
+          "type": "text",
+          "settings": {
+            "text": "and rubs"
+          }
+        },
+        "m4": {
+          "type": "image",
+          "settings": {
+            "product": "the-longhorn-brisket-rub",
+            "bg": "#FCE477"
+          }
+        },
+        "m5": {
+          "type": "text",
+          "settings": {
+            "text": "made by hand, in small batches,"
+          }
+        },
+        "m6": {
+          "type": "image",
+          "settings": {
+            "product": "q-sauce-gold",
+            "bg": "#F28C28"
+          }
+        },
+        "m7": {
+          "type": "text",
+          "settings": {
+            "text": "from Mississippi to Tennessee and the Carolinas."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7"
+      ],
+      "settings": {
+        "eyebrow": "Who we are",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "tags": {
+      "type": "qs-tags",
+      "blocks": {
+        "g1": {
+          "type": "tag",
+          "settings": {
+            "text": "Small batch",
+            "bg": "#1A1410",
+            "fg": "#F5F1E8"
+          }
+        },
+        "g2": {
+          "type": "tag",
+          "settings": {
+            "text": "Made by hand",
+            "bg": "#C8102E",
+            "fg": "#F5F1E8"
+          }
+        },
+        "g3": {
+          "type": "tag",
+          "settings": {
+            "text": "Craft BBQ",
+            "bg": "#FCE477",
+            "fg": "#1A1410"
+          }
+        },
+        "g4": {
+          "type": "tag",
+          "settings": {
+            "text": "Johnson City, TN",
+            "bg": "#F28C28",
+            "fg": "#1A1410"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "settings": {
+        "eyebrow": "What goes in",
+        "heading": "No",
+        "heading_hl": "shortcuts.",
+        "text": "<p>Every bottle and every rub is made the slow way, by people who cook with it.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "stats": {
+      "type": "qs-stats",
+      "blocks": {
+        "n1": {
+          "type": "stat",
+          "settings": {
+            "number": 4,
+            "suffix": "",
+            "label": "Signature sauces"
+          }
+        },
+        "n2": {
+          "type": "stat",
+          "settings": {
+            "number": 6,
+            "suffix": "",
+            "label": "Signature rubs"
+          }
+        },
+        "n3": {
+          "type": "stat",
+          "settings": {
+            "number": 3,
+            "suffix": "",
+            "label": "BBQ regions in every batch"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-5"
+      }
     }
   },
-  "order": ["hero", "ticker", "story", "heat", "finder", "trio", "kits", "gifts", "tools", "merch", "instagram"]
+  "order": [
+    "hero",
+    "ticker",
+    "manifesto",
+    "tags",
+    "heat",
+    "stats",
+    "story",
+    "finder",
+    "trio",
+    "kits",
+    "gifts",
+    "tools",
+    "merch",
+    "instagram"
+  ]
 }

@@ -1,0 +1,28 @@
+{%- comment -%} Band of big numbers that count up when scrolled into view. {%- endcomment -%}
+<section class="qs-section qs-stats color-{{ section.settings.color_scheme }} gradient" data-qs-stats>
+  <div class="page-width qs-stats__grid">
+    {%- for block in section.blocks -%}
+      <div class="qs-stat" {{ block.shopify_attributes }}>
+        <span class="qs-stat__num"><span data-qs-count="{{ block.settings.number }}">{{ block.settings.number }}</span>{{ block.settings.suffix | escape }}</span>
+        <span class="qs-stat__label">{{ block.settings.label | escape }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "QS · Number band",
+  "tag": "div",
+  "class": "qs-wrap",
+  "settings": [ { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-5" } ],
+  "blocks": [
+    { "type": "stat", "name": "Number", "limit": 4, "settings": [
+      { "type": "number", "id": "number", "label": "Number", "default": 4 },
+      { "type": "text", "id": "suffix", "label": "After the number" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Signature sauces" }
+    ] }
+  ],
+  "presets": [ { "name": "QS · Number band", "blocks": [ { "type": "stat" }, { "type": "stat" }, { "type": "stat" } ] } ]
+}
+{% endschema %}
