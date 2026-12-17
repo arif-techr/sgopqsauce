@@ -1,0 +1,6 @@
+claude/**
+README.md
+*.ps1
+LICENSE-dawn.md
+.gitignore
+.gitattributes

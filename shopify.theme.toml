@@ -1,0 +1,9 @@
+# Shopify CLI environments for Q Sauce.
+#   Local preview:  shopify theme dev -e dev
+#   Staging push:   shopify theme push -e staging
+[environments.dev]
+store = "f89458-36.myshopify.com"
+
+[environments.staging]
+store = "f89458-36.myshopify.com"
+theme = "Q Sauce 2026 - Staging"
