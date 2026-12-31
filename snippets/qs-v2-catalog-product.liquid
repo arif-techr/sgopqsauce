@@ -1,0 +1,9 @@
+<span
+  data-product="{{ key | default: product.handle | escape }}"
+  data-title="{{ product.title | escape }}"
+  data-url="{{ product.url | escape }}"
+  data-price="{% if product.price_varies %}From {% endif %}{{ product.price | money | escape }}"
+  data-description="{{ product.description | strip_html | strip_newlines | truncatewords: 42 | escape }}"
+  data-available="{{ product.available }}"
+  {% if product.featured_image %}data-image="{{ product.featured_image | image_url: width: 600 | escape }}"{% endif %}
+></span>

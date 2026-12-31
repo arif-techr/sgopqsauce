@@ -1,0 +1,81 @@
+{%- comment -%}
+  Tab header and full-screen menu for the qs-v2 layout.
+  home: true keeps the homepage's in-page anchors; every other page gets shop links and the cart pill.
+{%- endcomment -%}
+<header id="hd">
+  {%- if home -%}
+    <nav class="side l hd-fade" aria-label="Shop"><a class="lk" href="#top">Home</a><a class="lk" href="#sauces">Sauces</a><a class="lk" href="#rubs">Rubs</a></nav>
+  {%- else -%}
+    <nav class="side l" aria-label="Shop"><a class="lk" href="{{ routes.root_url }}">Home</a><a class="lk" href="{{ routes.collections_url }}/sauces">Sauces</a><a class="lk" href="{{ routes.collections_url }}/rubs">Rubs</a><a class="lk" href="{{ routes.all_products_collection_url }}">Shop all</a></nav>
+  {%- endif -%}
+  <button id="tab" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><img src="{{ 'qs-v2-logo-cream.webp' | asset_url }}" alt="Q Sauce" width="1000" height="339"><span class="burger"><span></span><span></span></span></button>
+  {%- if home -%}
+    <div class="side r hd-fade"><a class="lk" href="#idea">Story</a><a class="pill order" href="{{ routes.all_products_collection_url }}">Order <i>→</i></a></div>
+  {%- else -%}
+    <div class="side r"><a class="lk" href="{{ routes.search_url }}">Search</a><a class="pill order cart" href="{{ routes.cart_url }}"><span>Cart</span> <i data-cart-count>{{ cart.item_count }}</i></a></div>
+  {%- endif -%}
+</header>
+
+<div id="menu" data-cursor="Open" role="dialog" aria-modal="true" aria-label="Menu">
+  {%- comment -%} Loose bottles and jars around the panel, like the home hero; the scripts swap in a random pick. {%- endcomment -%}
+  <div class="mfl" aria-hidden="true">
+    <img class="mf a" data-float="sauce" src="{{ 'qs-v2-sauce-spicy.webp' | asset_url }}" alt="" loading="lazy" width="300" height="400">
+    <img class="mf b" data-float="rub" src="{{ 'qs-v2-rub-honey-pecan-bbq-rub.webp' | asset_url }}" alt="" loading="lazy" width="300" height="400">
+    <img class="mf c" data-float="rub" src="{{ 'qs-v2-rub-ole-faithful-all-purpose-bbq-rub.webp' | asset_url }}" alt="" loading="lazy" width="300" height="400">
+    <img class="mf d" data-float="sauce" src="{{ 'qs-v2-sauce-gold.webp' | asset_url }}" alt="" loading="lazy" width="300" height="400">
+    <img class="mf e" data-float="rub" src="{{ 'qs-v2-rub-the-clucker-poultry-rub.webp' | asset_url }}" alt="" loading="lazy" width="300" height="400">
+  </div>
+  <button class="close" data-cursor="Close">Close ×</button>
+  <ul id="mlist">
+    <li><span class="n m-in">01</span><a class="m-in" data-cursor="Open" href="{{ routes.root_url }}">Home</a></li>
+    {%- if home -%}
+      <li><span class="n m-in">02</span><a class="m-in" data-cursor="Open" href="#sauces">The sauces</a></li>
+      <li><span class="n m-in">03</span><a class="m-in" data-cursor="Open" href="#process">Low &amp; slow</a></li>
+      <li><span class="n m-in">04</span><a class="m-in" data-cursor="Open" href="#rubs">The rubs</a></li>
+      <li><span class="n m-in">05</span><a class="m-in" data-cursor="Open" href="#plates">Pour it on</a></li>
+      <li><span class="n m-in">06</span><a class="m-in" data-cursor="Open" href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+      <li><span class="n m-in">07</span><a class="m-in" data-cursor="Open" href="{{ routes.cart_url }}">Cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a></li>
+    {%- else -%}
+      <li><span class="n m-in">02</span><a class="m-in" data-cursor="Open" href="{{ routes.collections_url }}/sauces">The sauces</a></li>
+      <li><span class="n m-in">03</span><a class="m-in" data-cursor="Open" href="{{ routes.collections_url }}/rubs">The rubs</a></li>
+      <li><span class="n m-in">04</span><a class="m-in" data-cursor="Open" href="{{ routes.collections_url }}/kits">Kits</a></li>
+      <li><span class="n m-in">05</span><a class="m-in" data-cursor="Open" href="{{ routes.collections_url }}/gift-boxes">Gifts</a></li>
+      <li><span class="n m-in">06</span><a class="m-in" data-cursor="Open" href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+      <li><span class="n m-in">07</span><a class="m-in" data-cursor="Open" href="{{ routes.cart_url }}">Cart <span data-cart-count-menu>{% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}</span></a></li>
+    {%- endif -%}
+  </ul>
+  <div class="aside">
+    <h3 class="lab m-in">From the shop</h3>
+    <ul class="sl" id="msauces">
+      {%- unless home -%}
+        {%- comment -%} Sauces, rubs and a few products of every other kind are rendered; qs-v2-shop.js keeps a random sauce, a rub and two other kinds. {%- endcomment -%}
+        {%- assign pick_handles = 'q-sauce-original,q-sauce-gold,q-sauce-grand-reserve,q-sauce-spicy,ole-faithful-all-purpose-bbq-rub,the-longhorn-brisket-rub,moo-cow-steak-rub,the-clucker-poultry-rub,honey-pecan-bbq-rub,ole-smokey-bbq-rub' | split: ',' -%}
+        {%- assign pick_colors = '#D9702A,#6E2C16,#2A1D17,#7A1510,#C8652A,#9E1F17,#3A2A22,#C99417,#A87A2A,#6E2C16' | split: ',' -%}
+        {%- assign pick_names = 'Original,Gold,Grand Reserve,Spicy,Ole Faithful,The Longhorn,Moo Cow,The Clucker,Honey Pecan,Ole Smokey' | split: ',' -%}
+        {%- for pick_handle in pick_handles -%}
+          {%- assign pick = all_products[pick_handle] -%}
+          {%- if pick != blank -%}
+            {%- if forloop.index0 < 4 -%}
+              {%- assign pick_kind = 'sauce' -%}
+              {%- assign pick_image = pick_handle | remove_first: 'q-' | prepend: 'qs-v2-' | append: '.webp' -%}
+            {%- else -%}
+              {%- assign pick_kind = 'rub' -%}
+              {%- assign pick_image = pick_handle | prepend: 'qs-v2-rub-' | append: '.webp' -%}
+            {%- endif -%}
+            <li class="m-in" data-kind="{{ pick_kind }}"><a data-cursor="Open" href="{{ pick.url }}"><span class="im" style="--c:{{ pick_colors[forloop.index0] }}"><img src="{{ pick_image | asset_url }}" alt="" loading="lazy" width="300" height="400"></span>{{ pick_names[forloop.index0] }}<small>{{ pick.price | money }}</small></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign other_kinds = 'collections,kits,gift-boxes,smoking-grilling-tools,merch' | split: ',' -%}
+        {%- for other_kind in other_kinds -%}
+          {%- for other in collections[other_kind].products limit: 6 -%}
+            {%- if other.featured_image -%}
+              <li class="m-in" data-kind="{{ other_kind }}"><a data-cursor="Open" href="{{ other.url }}"><span class="im ph"><img src="{{ other.featured_image | image_url: width: 400 }}" alt="" loading="lazy" width="400" height="400"></span>{{ other.title | escape }}<small>{% if other.price_varies %}From {% endif %}{{ other.price | money }}</small></a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endunless -%}
+    </ul>
+    <h3 class="lab m-in">Find us</h3>
+    <p class="ct m-in"><a href="https://www.instagram.com/theqsauce" target="_blank" rel="noopener">@theqsauce</a>{% if home %}<a href="{{ routes.root_url }}">{{ shop.name | escape }}</a>{% else %}<a href="{{ routes.search_url }}">Search</a><a href="{{ routes.root_url | append: 'pages/contact' }}">Contact</a>{% endif %}</p>
+  </div>
+</div>

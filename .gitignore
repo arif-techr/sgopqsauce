@@ -1,6 +1,9 @@
 # Duplicate archive of "Q Sauce Staging Assets/" (the folder itself is tracked)
 *.zip
 
+# Local mock preview dependencies
+node_modules/
+
 # OS / editor clutter
 Thumbs.db
 desktop.ini

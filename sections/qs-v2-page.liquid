@@ -1,0 +1,21 @@
+<section class="qs-head sm" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">{{ shop.name | escape }}</p>
+    <h1 class="d">{{ page.title | escape }}</h1>
+  </div>
+</section>
+
+<section class="qs-page" data-nav="light">
+  <div class="wrap">
+    <div class="qs-rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce page",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

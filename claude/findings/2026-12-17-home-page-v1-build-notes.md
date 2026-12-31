@@ -22,6 +22,7 @@ Shared: `assets/qsauce-sections.css`, `assets/qsauce-sections.js`, `snippets/qs-
 - `overflow: hidden` on a section stops `position: sticky` inside it. Sections use `overflow: clip`.
 - Product photos have white backgrounds; `mix-blend-mode: multiply` melts them into light card colours. Dark backgrounds still need a cream disc behind the bottle until cut-out images exist.
 - Sauces with the same heat level overlap on the heat scale; the script fans them out.
+- Dawn's `base.css` hides empty divs (`div:empty { display: none }`), which hid the hero's accent disc and dashed ring. Decorative empty elements must be spans. Fixed in `qs-hero.liquid`; found with the local mock (`4-local-mock.ps1`), which loads `base.css` like the real theme does.
 
 ## Placeholders to confirm
 - Heat levels per sauce (set per block in the theme editor).

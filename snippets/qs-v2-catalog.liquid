@@ -1,0 +1,26 @@
+<template id="qs-v2-catalog">
+  {% assign featured_products = 'original:q-sauce-original,gold:q-sauce-gold,reserve:q-sauce-grand-reserve,spicy:q-sauce-spicy,ole_faithful:ole-faithful-all-purpose-bbq-rub,longhorn:the-longhorn-brisket-rub,moo_cow:moo-cow-steak-rub,clucker:the-clucker-poultry-rub,honey_pecan:honey-pecan-bbq-rub,ole_smokey:ole-smokey-bbq-rub' | split: ',' %}
+  {% for entry in featured_products %}
+    {% assign parts = entry | split: ':' %}
+    {% assign setting_id = parts[0] %}
+    {% assign fallback_handle = parts[1] %}
+    {% assign featured_product = section.settings[setting_id] | default: all_products[fallback_handle] %}
+    {% if featured_product != blank %}
+      {% render 'qs-v2-catalog-product', product: featured_product, key: fallback_handle %}
+    {% endif %}
+  {% endfor %}
+  {% assign groups = 'collections:collections:Curated collections,kits:kits:Kits,gifts:gift-boxes:Gift cards & boxes,tools:smoking-grilling-tools:Tools,merch:merch:Merch' | split: ',' %}
+  {% for entry in groups %}
+    {% assign parts = entry | split: ':' %}
+    {% assign setting_id = parts[0] %}
+    {% assign fallback_handle = parts[1] %}
+    {% assign group = section.settings[setting_id] | default: collections[fallback_handle] %}
+    {% if group != blank and group.products.size > 0 %}
+      <div data-group="{{ setting_id }}" data-title="{{ parts[2] | escape }}" data-url="{{ group.url | escape }}">
+        {% for group_product in group.products limit: 8 %}
+          {% render 'qs-v2-catalog-product', product: group_product %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</template>

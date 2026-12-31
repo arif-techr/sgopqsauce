@@ -7,3 +7,7 @@ LICENSE-dawn.md
 .env
 .env.*
 preview/**
+Claude outputs/**
+CLAUDE.md
+.claude/**
+graphify-out/**

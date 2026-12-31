@@ -1,0 +1,42 @@
+<section class="qs-head" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">Shop the pit</p>
+    <h1 class="d">Collections</h1>
+    <p class="sub">Sauces, rubs, kits, gifts and gear. Pick a shelf.</p>
+    {% render 'qs-v2-stamp', id: 'head' %}
+  </div>
+</section>
+
+<section class="qs-list" data-nav="light">
+  <div class="wrap">
+    {%- paginate collections by 24 -%}
+      <div class="qs-tiles">
+        {%- assign tile_colors = '#B8261C,#6E2C16,#D9702A,#1A1410,#9E1F17,#8A5A36' | split: ',' -%}
+        {%- for item in collections -%}
+          {%- if item.handle != 'frontpage' -%}
+            {%- assign color_index = forloop.index0 | modulo: 6 -%}
+            {%- assign tile_image = item.featured_image | default: item.products.first.featured_image -%}
+            <a class="qs-tile" href="{{ item.url }}" style="--c:{{ tile_colors[color_index] }}">
+              <span class="tg">{{ item.products_count }} {{ item.products_count | pluralize: 'product', 'products' }}</span>
+              <span class="d">{{ item.title | escape }}</span>
+              <span class="po">Shop now →</span>
+              {%- if tile_image -%}
+                <img loading="lazy" src="{{ tile_image | image_url: width: 600 }}" alt="" width="{{ tile_image.width }}" height="{{ tile_image.height }}">
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {% render 'qs-v2-pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce collections list",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

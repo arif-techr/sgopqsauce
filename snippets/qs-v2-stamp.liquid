@@ -1,0 +1,4 @@
+{%- comment -%}
+  Round spinning stamp. Accepts: id (unique per page, for the text path), text (optional ring text).
+{%- endcomment -%}
+<svg class="qs-stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="qs-ring-{{ id }}" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#B8261C"/><text font-family="Oswald" font-weight="700" font-size="17" fill="#F5F1E8" letter-spacing="2"><textPath href="#qs-ring-{{ id }}" textLength="470">{{ text | default: 'Q SAUCE · CRAFT BBQ · JOHNSON CITY, TN ·' | escape }}</textPath></text><circle cx="100" cy="100" r="50" fill="#F5F1E8"/><text x="100" y="122" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="62" fill="#B8261C">Q</text></svg>

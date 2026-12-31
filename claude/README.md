@@ -9,6 +9,7 @@ Claude's working folder for the shopqsauce.com redesign: findings, decisions and
 | `findings/` | Audit and research findings, one file per topic, dated |
 | `docs/` | Reference docs (store profile, specs) |
 | `docs/decisions/` | Decision records — what was decided, why, and when |
+| [`data/shopqsauce/`](data/shopqsauce/README.md) | Live storefront snapshots, development data, and audit links |
 | `Q Sauce Staging Assets/` | Product and brand images for staging concepts (see its `Read me.txt` and `Asset inventory.csv`) |
 
 ## Conventions

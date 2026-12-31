@@ -11,7 +11,7 @@ Status: `todo` · `doing` · `blocked` · `done`
 | 5 | Add metafields: heat 1–5, best-for protein, flavour notes | todo | | Needed for heat scale + rub finder |
 | 6 | Set product types and tags on all products | todo | | Product type empty on all 47 |
 | 7 | Write About / "low and slow" story copy | todo | | No About page exists |
-| 8 | Merge duplicate listings (Snap Back Cap ×2, Gift Card ×2) | todo | | |
+| 8 | Clarify cap and gift card listings | todo | | Caps are Richardson 111 and 112. Gift cards have separate seasonal artwork and the same denominations. See the December 29 audit. |
 | 9 | Source cut-out (transparent) bottle images + vector logo/labels | todo | | Request from client |
 | 10 | Bring theme starter into repo root | done | Claude | Dawn 16.2 + GSAP + Lenis, copied from Codex Projects folder (2026-12-17) |
 | 12 | Build home page v1 (qs-* sections) | done — needs review | Claude | Hero switcher, ticker, low & slow story, pick your heat, rub finder, collections trio, kits / gifts / tools / merch grids, Instagram fan, wordmark. Checked with theme-check + local mock (desktop + mobile) |
@@ -25,4 +25,5 @@ Status: `todo` · `doing` · `blocked` · `done`
 | 16 | Push to "Q Sauce 2026 - Staging" | todo | | `3-push-staging.ps1` |
 | 17 | Collection page, product page, cart drawer (ajax add to cart) | todo | | Add to cart currently goes to the cart page |
 | 18 | Real Instagram photos for the fan section | todo | | Falls back to sauce photos |
-| 11 | SEO audit of current site | todo | | Baseline before relaunch |
+| 11 | SEO audit of current site | done | Codex | 68 public route observations and relaunch priorities in [the storefront audit](findings/2026-12-29-live-storefront-audit.md) |
+| 23 | Capture live storefront data for Shopify and development previews | done | Codex | Catalog, collections, media references, and SEO exports in [the storefront data guide](data/shopqsauce/README.md), linked from `CLAUDE.md` |

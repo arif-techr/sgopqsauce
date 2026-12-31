@@ -1,0 +1,66 @@
+<section class="qs-head" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">Shop the pit</p>
+    <h1 class="d">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="sub qs-rte">{{ collection.description }}</div>
+    {%- endif -%}
+    {% render 'qs-v2-stamp', id: 'head' %}
+  </div>
+</section>
+
+<section class="qs-list" id="products" data-nav="light">
+  <div class="wrap">
+    <nav class="qs-chips" aria-label="Collections">
+      <a class="qs-chip" href="{{ routes.all_products_collection_url }}#products"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>Everything</a>
+      {%- assign chip_handles = 'sauces,rubs,collections,kits,gift-boxes,smoking-grilling-tools,merch' | split: ',' -%}
+      {%- for chip_handle in chip_handles -%}
+        {%- assign chip = collections[chip_handle] -%}
+        {%- if chip.products_count > 0 -%}
+          <a class="qs-chip" href="{{ chip.url }}#products"{% if chip.handle == collection.handle %} aria-current="page"{% endif %}>{{ chip.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    {%- paginate collection.products by 16 -%}
+      <div class="qs-bar">
+        <p class="lab">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</p>
+        {%- if collection.sort_options.size > 0 -%}
+          <label class="qs-sort">
+            <span class="lab">Sort by</span>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <select class="qs-select" data-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- endif -%}
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="qs-grid">
+          {%- for item in collection.products -%}
+            {% render 'qs-v2-card', product: item %}
+          {%- endfor -%}
+        </div>
+        {% render 'qs-v2-pagination', paginate: paginate, anchor: '#products' %}
+      {%- else -%}
+        <div class="qs-empty">
+          <h2 class="d">Nothing on the grate yet</h2>
+          <p>This collection is empty for now. The rest of the pit is still open.</p>
+          <a class="rib" href="{{ routes.all_products_collection_url }}">Shop everything</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce collection",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

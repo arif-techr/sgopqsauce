@@ -1,7 +1,9 @@
 {
+  "layout": "qs-v2",
   "sections": {
     "main": {
-      "type": "main-404"
+      "type": "qs-v2-404",
+      "settings": {}
     }
   },
   "order": [

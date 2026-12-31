@@ -1,0 +1,47 @@
+{%- comment -%}
+  Product card. Accepts: product (required), label (optional line above the title).
+  One-variant products get Buy now (straight to checkout) and an add-to-cart icon; the rest link to the product page.
+{%- endcomment -%}
+{%- liquid
+  assign card_label = label | default: product.type
+  if card_label == blank
+    for item_collection in product.collections
+      if item_collection.handle != 'frontpage'
+        assign card_label = item_collection.title
+        break
+      endif
+    endfor
+  endif
+-%}
+<div class="pk qs-card">
+  {%- if product.available == false -%}
+    <span class="so">Sold out</span>
+  {%- elsif product.compare_at_price > product.price -%}
+    <span class="sl">Sale</span>
+  {%- endif -%}
+  <a class="im" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      <img loading="lazy" src="{{ product.featured_image | image_url: width: 600 }}" alt="" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}">
+    {%- endif -%}
+  </a>
+  <div class="bd">
+    <span class="cl">{{ card_label | default: product.vendor | escape }}</span>
+    <a class="d t3" href="{{ product.url }}">{{ product.title | escape }}</a>
+    <span class="pr">{% if product.price_varies %}From {% endif %}{{ product.price | money }}{% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}</span>
+  </div>
+  {%- if product.available == false -%}
+    <div class="act"><a class="buy off" href="{{ product.url }}">Sold out</a></div>
+  {%- elsif product.has_only_default_variant -%}
+    <form class="act" method="post" action="{{ routes.cart_add_url }}" data-card-form>
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="return_to" value="/checkout">
+      <button class="buy" type="submit">Buy now</button>
+      <button class="add" type="submit" data-card-add aria-label="Add {{ product.title | escape }} to cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H8"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><path d="M17 1v5M14.5 3.5h5"/></svg>
+      </button>
+    </form>
+  {%- else -%}
+    <div class="act"><a class="buy" href="{{ product.url }}">Choose options</a></div>
+  {%- endif -%}
+</div>

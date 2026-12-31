@@ -1,0 +1,11 @@
+<footer id="ft" data-nav="dark">
+  <div class="wrap tp">
+    <div><h2 class="d">Made low &amp; slow<br>in Johnson City, TN.</h2><a class="rib" href="{{ routes.all_products_collection_url }}">Shop everything</a></div>
+    <div><h4>Shop</h4><ul><li><a href="{{ routes.collections_url }}/sauces">Sauces</a></li><li><a href="{{ routes.collections_url }}/rubs">Rubs</a></li><li><a href="{{ routes.collections_url }}/kits">Kits</a></li><li><a href="{{ routes.collections_url }}/gift-boxes">Gift boxes</a></li><li><a href="{{ routes.collections_url }}/smoking-grilling-tools">Tools</a></li><li><a href="{{ routes.collections_url }}/merch">Merch</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="{{ routes.root_url | append: 'pages/contact' }}">Contact</a></li><li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy policy</a></li><li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms of service</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/theqsauce" target="_blank" rel="noopener">Instagram</a></li><li><a href="{{ routes.root_url }}">{{ shop.name | escape }}</a></li></ul></div>
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring2" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#F5F1E8"/><text font-family="Oswald" font-weight="700" font-size="17" fill="#B8261C" letter-spacing="2"><textPath href="#ring2" textLength="470">SMALL BATCH · MADE BY HAND · LOW &amp; SLOW ·</textPath></text><circle cx="100" cy="100" r="50" fill="#B8261C"/><text x="100" y="122" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="62" fill="#F5F1E8">Q</text></svg>
+  </div>
+  <div class="wm" aria-label="Q Sauce"><span>Q</span><span>&nbsp;</span><span>S</span><span>a</span><span>u</span><span>c</span><span>e</span></div>
+  <div class="bt2"><span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }} · Johnson City, TN</span><a href="{{ routes.cart_url }}">Cart</a></div>
+</footer>

@@ -1,0 +1,72 @@
+<section class="qs-head sm" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">Search the pit</p>
+    <h1 class="d">{% if search.performed %}Results for “{{ search.terms | escape }}”{% else %}What are you looking for?{% endif %}</h1>
+    <form class="qs-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="lab" for="qs-search-{{ section.id }}">Search products</label>
+      <div class="in">
+        <input id="qs-search-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Try “brisket rub”" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="qs-btn" type="submit"><span>Search</span><i aria-hidden="true">→</i></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="qs-list" data-nav="light">
+  <div class="wrap">
+    {%- if search.performed -%}
+      {%- paginate search.results by 16 -%}
+        <div class="qs-bar">
+          <p class="lab">{{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }}</p>
+        </div>
+        {%- if search.results_count == 0 -%}
+          <div class="qs-empty">
+            <h2 class="d">Nothing on the grate</h2>
+            <p>No matches for “{{ search.terms | escape }}”. Check the spelling or try a shorter word.</p>
+            <a class="rib" href="{{ routes.all_products_collection_url }}">Shop everything</a>
+          </div>
+        {%- else -%}
+          <div class="qs-grid">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'qs-v2-card', product: item %}
+              {%- else -%}
+                <a class="pk qs-card tx" href="{{ item.url }}">
+                  <span class="bd">
+                    <span class="cl">{% if item.object_type == 'article' %}Story{% else %}Page{% endif %}</span>
+                    <span class="d t3">{{ item.title | escape }}</span>
+                    <span class="ex">{{ item.content | strip_html | truncatewords: 26 }}</span>
+                  </span>
+                  <span class="go" aria-hidden="true">→</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {% render 'qs-v2-pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="qs-bar"><p class="lab">Or start here</p></div>
+      <nav class="qs-chips" aria-label="Collections">
+        <a class="qs-chip" href="{{ routes.all_products_collection_url }}">Everything</a>
+        {%- assign chip_handles = 'sauces,rubs,collections,kits,gift-boxes,smoking-grilling-tools,merch' | split: ',' -%}
+        {%- for chip_handle in chip_handles -%}
+          {%- assign chip = collections[chip_handle] -%}
+          {%- if chip.products_count > 0 -%}
+            <a class="qs-chip" href="{{ chip.url }}">{{ chip.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce search",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

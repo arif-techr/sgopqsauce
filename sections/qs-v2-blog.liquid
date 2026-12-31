@@ -1,0 +1,47 @@
+<section class="qs-head" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">From the pit</p>
+    <h1 class="d">{{ blog.title | escape }}</h1>
+    {% render 'qs-v2-stamp', id: 'head' %}
+  </div>
+</section>
+
+<section class="qs-list" data-nav="light">
+  <div class="wrap">
+    {%- paginate blog.articles by 9 -%}
+      {%- if blog.articles.size > 0 -%}
+        <div class="qs-posts">
+          {%- for article in blog.articles -%}
+            <a class="qs-post" href="{{ article.url }}">
+              {%- if article.image -%}
+                <span class="im"><img loading="lazy" src="{{ article.image | image_url: width: 800 }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}"></span>
+              {%- endif -%}
+              <span class="bd">
+                <span class="cl">{{ article.published_at | date: '%B %-d, %Y' }}</span>
+                <span class="d t3">{{ article.title | escape }}</span>
+                <span class="ex">{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</span>
+                <span class="ul">Read it</span>
+              </span>
+            </a>
+          {%- endfor -%}
+        </div>
+        {% render 'qs-v2-pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="qs-empty">
+          <h2 class="d">Nothing posted yet</h2>
+          <p>Check back soon. In the meantime, the pit is open.</p>
+          <a class="rib" href="{{ routes.all_products_collection_url }}">Shop everything</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce blog",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

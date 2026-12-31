@@ -1,0 +1,30 @@
+<article>
+  <section class="qs-head sm" data-nav="light">
+    <div class="wrap">
+      <p class="lab kick"><a href="{{ blog.url }}">{{ blog.title | escape }}</a></p>
+      <h1 class="d">{{ article.title | escape }}</h1>
+      <p class="sub">{{ article.published_at | date: '%B %-d, %Y' }}{% if article.author != blank %} · {{ article.author | escape }}{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="qs-page" data-nav="light">
+    <div class="wrap">
+      {%- if article.image -%}
+        <img class="qs-lead" src="{{ article.image | image_url: width: 1600 }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}">
+      {%- endif -%}
+      <div class="qs-rte">{{ article.content }}</div>
+      <p class="back"><a class="ul" href="{{ blog.url }}">← Back to {{ blog.title | escape }}</a></p>
+    </div>
+  </section>
+</article>
+
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Q Sauce article",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

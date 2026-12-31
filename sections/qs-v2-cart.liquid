@@ -1,0 +1,105 @@
+<section class="qs-head sm" data-nav="light">
+  <div class="wrap">
+    <p class="lab kick">Your order</p>
+    <h1 class="d">Your cart</h1>
+    {%- if cart.item_count > 0 -%}
+      <p class="sub">{{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }} in your cart.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="qs-cart" data-nav="light">
+  <div class="wrap">
+    {%- if cart.item_count == 0 -%}
+      <div class="qs-empty">
+        <h2 class="d">Nothing on the grate yet</h2>
+        <p>Your cart is empty. Start with a bottle, most folks do.</p>
+        <div class="acts"><a class="rib" href="{{ routes.collections_url }}/sauces">Shop the sauces</a><a class="ul" href="{{ routes.all_products_collection_url }}">Shop everything</a></div>
+      </div>
+      {%- assign starters = collections['sauces'] -%}
+      {%- if starters.products_count > 0 -%}
+        <div class="qs-grid">
+          {%- for item in starters.products limit: 4 -%}
+            {% render 'qs-v2-card', product: item, label: starters.title %}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <form class="g" action="{{ routes.cart_url }}" method="post" novalidate data-cart-form>
+        <div class="lines">
+          <div class="lh lab"><span>Product</span><span>Quantity</span><span>Total</span></div>
+          {%- for item in cart.items -%}
+            <div class="qs-line">
+              <a class="im" href="{{ item.url }}">
+                {%- if item.image -%}
+                  <img loading="lazy" src="{{ item.image | image_url: width: 300 }}" alt="{{ item.image.alt | escape }}" width="{{ item.image.width }}" height="{{ item.image.height }}">
+                {%- endif -%}
+              </a>
+              <div class="tx">
+                <a class="d nm" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <span class="vr">{{ item.variant.title | escape }}</span>
+                {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <span class="vr">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>
+                {%- endif -%}
+                {%- for property in item.properties -%}
+                  {%- assign first_character = property.first | slice: 0 -%}
+                  {%- if property.last != blank and first_character != '_' -%}
+                    <span class="vr">{{ property.first | escape }}: {{ property.last | escape }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+                <span class="ea">{{ item.final_price | money }} each</span>
+                {%- for discount in item.line_level_discount_allocations -%}
+                  <span class="dc">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</span>
+                {%- endfor -%}
+                <a class="rm" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.title | escape }}">Remove</a>
+              </div>
+              <div class="qs-qty">
+                <button type="button" data-qty="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="Quantity for {{ item.title | escape }}" data-auto>
+                <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="tt">
+                {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+                <b>{{ item.final_line_price | money }}</b>
+              </div>
+            </div>
+          {%- endfor -%}
+          <div class="under">
+            <a class="ul" href="{{ routes.all_products_collection_url }}">← Keep shopping</a>
+            <button class="ul qs-nojs" type="submit" name="update">Update cart</button>
+          </div>
+        </div>
+
+        <aside class="qs-sum">
+          <h2 class="d">Order summary</h2>
+          <dl>
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div><dt>{{ discount.title | escape }}</dt><dd>−{{ discount.total_allocated_amount | money }}</dd></div>
+            {%- endfor -%}
+            <div class="tot"><dt>Subtotal</dt><dd>{{ cart.total_price | money }}</dd></div>
+          </dl>
+          <p class="nt">Taxes and shipping are calculated at checkout.</p>
+          <details>
+            <summary class="lab">Add a note to your order</summary>
+            <textarea name="note" rows="3" aria-label="Order note">{{ cart.note | escape }}</textarea>
+          </details>
+          <button class="qs-btn" type="submit" name="checkout"><span>Check out</span><i aria-hidden="true">→</i></button>
+          {%- if additional_checkout_buttons -%}
+            <div class="qs-pay">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Q Sauce cart",
+  "tag": "div",
+  "class": "qs-v2-section",
+  "settings": []
+}
+{% endschema %}

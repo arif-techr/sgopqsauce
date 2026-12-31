@@ -1,0 +1,18 @@
+{%- comment -%}
+  Page links. Accepts: paginate (the object from the surrounding paginate tag), anchor (optional, e.g. "#products", so the new page opens at the list).
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="qs-pages" aria-label="Pages">
+    {%- if paginate.previous -%}<a class="ar" href="{{ paginate.previous.url }}{{ anchor }}" aria-label="Previous page">←</a>{%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a href="{{ part.url }}{{ anchor }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+      {%- elsif part.title == "&hellip;" or part.title == "…" -%}
+        <span class="gap">…</span>
+      {%- else -%}
+        <span aria-current="page">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}<a class="ar" href="{{ paginate.next.url }}{{ anchor }}" aria-label="Next page">→</a>{%- endif -%}
+  </nav>
+{%- endif -%}

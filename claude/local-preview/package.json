@@ -1,0 +1,12 @@
+{
+  "name": "qsauce-local-preview",
+  "private": true,
+  "type": "module",
+  "description": "Offline mock of the Q Sauce home page: renders the real qs-* sections with sample data. Not the real store.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "liquidjs": "^10.31.0"
+  }
+}
