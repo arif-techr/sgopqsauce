@@ -1,0 +1,15 @@
+# Render blueprint: hosts the mock design preview (claude/local-preview), not the real store.
+services:
+  - type: web
+    name: qsauce-preview
+    runtime: node
+    plan: free
+    branch: redesign-v2
+    buildCommand: cd claude/local-preview && npm ci
+    startCommand: cd claude/local-preview && npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: PREVIEW_PASSWORD
+        sync: false

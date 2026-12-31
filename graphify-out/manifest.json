@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "claude/local-preview/server.mjs": {
-    "mtime": 1798548822.1522698,
-    "seen": 1798548958.2655878,
-    "ast_hash": "b684e4d0f19391c24e55971749ac9729",
+    "mtime": 1798722172.81352,
+    "seen": 1798722200.285308,
+    "ast_hash": "76552d1cf0e8a140a8e6c1543582ee0a",
     "semantic_hash": ""
   },
   "claude/preview-tool/render.js": {
@@ -2475,6 +2475,12 @@
     "mtime": 1798546242.9470112,
     "seen": 1798546429.1651902,
     "ast_hash": "3a5b658c68bb59524728ce52283dffe8",
+    "semantic_hash": ""
+  },
+  "render.yaml": {
+    "mtime": 1798722173.631927,
+    "seen": 1798722200.285308,
+    "ast_hash": "8712424ff97b4f9512818773783baf17",
     "semantic_hash": ""
   },
   "claude/local-preview/package-lock.json": {

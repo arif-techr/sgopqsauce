@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { Liquid } from 'liquidjs';
 
 const PORT = Number(process.env.PORT || 9293);
+// On a host (Render sets RENDER) the preview listens publicly; PREVIEW_PASSWORD, when set, puts a password on every page.
+const HOSTED = Boolean(process.env.RENDER || process.env.PREVIEW_HOSTED);
+const HOST = HOSTED ? '0.0.0.0' : '127.0.0.1';
+const PASSWORD = process.env.PREVIEW_PASSWORD || '';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const IMG_DIR = path.join(ROOT, 'claude/Q Sauce Staging Assets');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -264,6 +268,12 @@ const sortProducts = (products, sortBy) => {
 
 http.createServer(async (request, response) => {
   try {
+    if (request.url === '/healthz') return response.writeHead(200, { 'Content-Type': 'text/plain' }).end('ok');
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    if (PASSWORD) {
+      const given = Buffer.from((request.headers.authorization || '').replace(/^Basic /, ''), 'base64').toString().split(':').slice(1).join(':');
+      if (given !== PASSWORD) return response.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Q Sauce design preview"', 'Content-Type': 'text/plain; charset=utf-8' }).end('Password required.');
+    }
     const parsed = new URL(request.url, 'http://127.0.0.1');
     const url = decodeURIComponent(parsed.pathname).replace(/(.)\/$/, '$1');
     const query = parsed.searchParams;
@@ -351,6 +361,6 @@ http.createServer(async (request, response) => {
     response.writeHead(status, PAGE_HEADERS).end(html);
   } catch (error) {
     console.error(error);
-    response.writeHead(error.status ?? 500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(`The local preview could not render this page.\n\n${error.stack ?? error}`);
+    response.writeHead(error.status ?? 500, { 'Content-Type': 'text/plain; charset=utf-8' }).end(HOSTED ? 'The preview could not render this page.' : `The local preview could not render this page.\n\n${error.stack ?? error}`);
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Q Sauce local theme preview: http://127.0.0.1:${PORT}`));
+}).listen(PORT, HOST, () => console.log(`Q Sauce theme preview: http://${HOST}:${PORT}`));

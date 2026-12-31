@@ -1,18 +1,18 @@
-# Graph Report - ShopQSauce Web  (2026-12-30)
+# Graph Report - ShopQSauce Web  (2026-12-31)
 
 ## Corpus Check
-- 182 files · ~276,849 words
+- 183 files · ~276,992 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 220 file(s) not represented in the graph (top: .liquid 126, .css 72, .woff2 10)
-- WARNING: 220 of 633 files seen (35%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 220 of 634 files seen (35%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 1357 nodes · 2297 edges · 111 communities (69 shown, 42 thin omitted)
+- 1372 nodes · 2311 edges · 108 communities (69 shown, 39 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 118 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `448993a5`
+- Built from commit: `c2d8f84a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,7 +61,7 @@
 - CartNotification
 - VariantSelects
 - lf
-- CartDrawer
+- services
 - Tween
 - pickup-availability.js
 - quick-add.js
@@ -91,27 +91,24 @@
 - Home page v2 — notes (2026-12-17)
 - ye
 - Ra
-- la
+- he
 - Ra
 - animations.js
 - CartPerformance
 - HeaderDrawer
 - ProductRecommendations
 - he
-- ye
+- M
 - product-modal.js
 - ScrollTrigger
 - i
-- M
 - o
 - M
 - shopqsauce/README.md
 - cart-disclosure-tooltip.js
 - ModalDialog
-- SectionId
 - pubsub.js
 - DisclosuresContent
-- HTMLUpdateUtility
 - PasswordModal
 - init
 - constants.js
@@ -144,7 +141,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (111 total, 42 thin omitted)
+## Communities (108 total, 39 thin omitted)
 
 ### Community 0 - "netlify-site/assets/lenis.min.js"
 Cohesion: 0.06
@@ -155,8 +152,8 @@ Cohesion: 0.07
 Nodes (31): Lw(), adoptNestedScroller(), advance(), checkOverflow(), cleanUpClassName(), constructor(), destroy(), emit() (+23 more)
 
 ### Community 2 - "FacetFiltersForm"
-Cohesion: 0.11
-Nodes (4): FacetFiltersForm, FacetRemove, PriceRange, onKeyUpEscape()
+Cohesion: 0.07
+Nodes (6): CartDrawer, CartDrawerItems, FacetFiltersForm, FacetRemove, PriceRange, onKeyUpEscape()
 
 ### Community 3 - "assets/gsap.min.js"
 Cohesion: 0.06
@@ -164,7 +161,7 @@ Nodes (18): Context(), Db(), Eb(), fb(), he(), ia(), ja(), Lc() (+10 more)
 
 ### Community 4 - "js/gsap.min.js"
 Cohesion: 0.06
-Nodes (18): Context(), Db(), Eb(), fb(), he(), ia(), ja(), Lc() (+10 more)
+Nodes (18): Context(), Db(), Eb(), fb(), ia(), ja(), Lc(), Nc() (+10 more)
 
 ### Community 5 - "netlify-site/assets/gsap.min.js"
 Cohesion: 0.06
@@ -180,15 +177,15 @@ Nodes (14): buildRequestUrlWithParams(), connectedCallback(), getSelectedVariant
 
 ### Community 8 - "server.mjs"
 Cohesion: 0.06
-Nodes (20): cleanDescription(), csvRows(), DESCRIPTION_TAGS, engine, HIDDEN_COLLECTIONS, IMG_DIR, JSON_HEADERS, LIVE_IMG_DIR (+12 more)
+Nodes (21): cleanDescription(), csvRows(), DESCRIPTION_TAGS, engine, HIDDEN_COLLECTIONS, HOSTED, IMG_DIR, JSON_HEADERS (+13 more)
 
 ### Community 9 - "assets/ScrollTrigger.min.js"
-Cohesion: 0.07
-Nodes (5): ic(), Ka(), La(), M(), rb()
-
-### Community 10 - "netlify-site/assets/ScrollTrigger.min.js"
 Cohesion: 0.08
 Nodes (4): ic(), Ka(), La(), rb()
+
+### Community 10 - "netlify-site/assets/ScrollTrigger.min.js"
+Cohesion: 0.07
+Nodes (5): ic(), Ka(), La(), M(), rb()
 
 ### Community 11 - "js/ScrollTrigger.min.js"
 Cohesion: 0.07
@@ -203,8 +200,8 @@ Cohesion: 0.21
 Nodes (15): initAll(), initFinder(), pick(), initHeader(), initHeat(), pick(), initHero(), go() (+7 more)
 
 ### Community 17 - "Dc"
-Cohesion: 0.14
-Nodes (17): C(), Dc(), Mq(), Nq(), Tq(), Ia(), Ja(), pb() (+9 more)
+Cohesion: 0.16
+Nodes (15): C(), Dc(), Nq(), Ia(), Ja(), pb(), rc(), tc() (+7 more)
 
 ### Community 18 - "Dc"
 Cohesion: 0.17
@@ -215,7 +212,7 @@ Cohesion: 0.17
 Nodes (19): _a(), cb(), cc(), Fo(), ga(), gb(), hb(), ib() (+11 more)
 
 ### Community 21 - "MenuDrawer"
-Cohesion: 0.23
+Cohesion: 0.26
 Nodes (5): getFocusableElements(), MenuDrawer, addTrapFocus(), removeTrapFocus(), trapFocus()
 
 ### Community 22 - "s"
@@ -239,8 +236,8 @@ Cohesion: 0.17
 Nodes (19): _a(), cb(), cc(), Fo(), ga(), gb(), hb(), ib() (+11 more)
 
 ### Community 28 - "global.js"
-Cohesion: 0.14
-Nodes (4): BulkModal, DeferredMedia, ModalOpener, trapFocusHandlers
+Cohesion: 0.10
+Nodes (6): BulkModal, DeferredMedia, HTMLUpdateUtility, ModalOpener, SectionId, trapFocusHandlers
 
 ### Community 29 - "localization-form.js"
 Cohesion: 0.21
@@ -259,8 +256,8 @@ Cohesion: 0.27
 Nodes (12): initAll(), initFinder(), pick(), initHeat(), pick(), initHero(), go(), restart() (+4 more)
 
 ### Community 33 - "Tween"
-Cohesion: 0.19
-Nodes (14): _assertThisInitialized(), Gc(), Hc(), ic(), t(), ta(), Timeline(), Tween() (+6 more)
+Cohesion: 0.21
+Nodes (13): _assertThisInitialized(), Gc(), Hc(), ic(), t(), ta(), Timeline(), Tween() (+5 more)
 
 ### Community 34 - "Tween"
 Cohesion: 0.21
@@ -271,8 +268,8 @@ Cohesion: 0.27
 Nodes (11): jf(), lf(), mf(), N(), nf(), O(), of(), tf() (+3 more)
 
 ### Community 36 - "Dc"
-Cohesion: 0.16
-Nodes (15): C(), Dc(), Nq(), Ia(), Ja(), pb(), rc(), tc() (+7 more)
+Cohesion: 0.17
+Nodes (14): C(), Dc(), Mq(), Nq(), Tq(), Ia(), Ja(), pb() (+6 more)
 
 ### Community 37 - "CustomerAddresses"
 Cohesion: 0.24
@@ -280,23 +277,27 @@ Nodes (3): attributes, CustomerAddresses, selectors
 
 ### Community 38 - "L"
 Cohesion: 0.18
-Nodes (12): A(), F(), G(), fd(), L(), P(), Q(), r() (+4 more)
+Nodes (13): A(), B(), F(), G(), fd(), L(), P(), Q() (+5 more)
 
 ### Community 39 - "s"
 Cohesion: 0.27
 Nodes (11): jf(), lf(), mf(), N(), nf(), O(), of(), tf() (+3 more)
 
 ### Community 40 - "L"
-Cohesion: 0.25
-Nodes (8): A(), F(), G(), fd(), L(), P(), Q(), r()
+Cohesion: 0.20
+Nodes (12): A(), B(), F(), G(), fd(), L(), P(), Q() (+4 more)
 
 ### Community 43 - "lf"
 Cohesion: 0.27
 Nodes (11): jf(), lf(), mf(), N(), nf(), O(), of(), tf() (+3 more)
 
+### Community 44 - "services"
+Cohesion: 0.14
+Nodes (13): key, sync, value, services, branch, buildCommand, envVars, healthCheckPath (+5 more)
+
 ### Community 45 - "Tween"
-Cohesion: 0.19
-Nodes (14): _assertThisInitialized(), Gc(), Hc(), ic(), t(), ta(), Timeline(), Tween() (+6 more)
+Cohesion: 0.21
+Nodes (13): _assertThisInitialized(), Gc(), Hc(), ic(), t(), ta(), Timeline(), Tween() (+5 more)
 
 ### Community 46 - "pickup-availability.js"
 Cohesion: 0.29
@@ -347,8 +348,8 @@ Cohesion: 0.16
 Nodes (12): Aa(), Animation(), Ca(), Da(), la(), ma(), na(), Ua() (+4 more)
 
 ### Community 61 - "na"
-Cohesion: 0.25
-Nodes (6): Aa(), Ca(), na(), Vb(), wb(), Xb()
+Cohesion: 0.16
+Nodes (12): Aa(), Animation(), Ca(), Da(), la(), ma(), na(), Ua() (+4 more)
 
 ### Community 63 - "magnify.js"
 Cohesion: 0.57
@@ -386,9 +387,9 @@ Nodes (5): Rd(), Vd(), Wd(), yd(), ye()
 Cohesion: 0.53
 Nodes (6): Eb(), Ma(), Na(), Oa(), Ra(), z()
 
-### Community 74 - "la"
-Cohesion: 0.47
-Nodes (6): Animation(), Da(), la(), ma(), Ua(), Va()
+### Community 74 - "he"
+Cohesion: 0.40
+Nodes (5): he(), Md(), Nd(), Od(), Pd()
 
 ### Community 75 - "Ra"
 Cohesion: 0.53
@@ -402,10 +403,6 @@ Nodes (4): initializeScrollAnimationTrigger(), initializeScrollZoomAnimationTrig
 Cohesion: 0.40
 Nodes (5): he(), Md(), Nd(), Od(), Pd()
 
-### Community 81 - "ye"
-Cohesion: 0.40
-Nodes (5): Rd(), Vd(), Wd(), yd(), ye()
-
 ### Community 82 - "product-modal.js"
 Cohesion: 0.50
 Nodes (3): hide(), show(), showActiveMedia()
@@ -416,29 +413,29 @@ Nodes (4): ey(), i(), scroll(), ub()
 
 ### Community 87 - "o"
 Cohesion: 0.50
-Nodes (5): o(), Mp(), Mq(), Tq(), Mp()
+Nodes (5): o(), Mq(), Tq(), Mp(), Mp()
 
 ### Community 89 - "shopqsauce/README.md"
 Cohesion: 0.08
 Nodes (21): Files, Shop Q Sauce development data, Using it across the development sites, Catalog and migration, Coverage, Relaunch priorities, Shop Q Sauce live storefront audit, Storefront and purchase flow (+13 more)
 
 ## Knowledge Gaps
-- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `i()` connect `netlify-site/assets/lenis.min.js` to `r`, `r`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Dc()` (e.g. with `Jq()` and `Tq()`) actually correct?**
   _`Dc()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `netlify-site/assets/lenis.min.js` be split into smaller, more focused modules?**
   _Cohesion score 0.05909090909090909 - nodes in this community are weakly interconnected._
 - **Why does `ub()` connect `netlify-site/assets/lenis.min.js` to `netlify-site/assets/ScrollTrigger.min.js`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Dc()` (e.g. with `Jq()` and `Tq()`) actually correct?**
   _`Dc()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `assets/lenis.min.js` be split into smaller, more focused modules?**
   _Cohesion score 0.070578231292517 - nodes in this community are weakly interconnected._
-- **Why does `ub()` connect `netlify-site/assets/lenis.min.js` to `js/ScrollTrigger.min.js`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **Why does `Fo()` connect `r` to `netlify-site/assets/lenis.min.js`, `js/gsap.min.js`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
